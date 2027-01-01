@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Even",
+    "start": 0,
+    "end": 4,
+    "score": 0.03855663,
+    "light": "#818191",
+    "dark": "#a29caa"
+  },
+  {
+    "text": "the",
+    "start": 5,
+    "end": 8,
+    "score": 0.00317152,
+    "light": "#878279",
+    "dark": "#9099a2"
+  },
+  {
+    "text": "rain",
+    "start": 9,
+    "end": 13,
+    "score": 0.84619576,
+    "light": "#6186a3",
+    "dark": "#7096b4"
+  },
+  {
+    "text": "whispers",
+    "start": 14,
+    "end": 22,
+    "score": 0.81289741,
+    "light": "#828098",
+    "dark": "#9797b3"
+  },
+  {
+    "text": "Take care",
+    "start": 25,
+    "end": 34,
+    "score": 0.25522689,
+    "light": "#7e6e7e",
+    "dark": "#817182"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "dataset": "NCube/europa",
+  "revision": "a97ec22d37a176f35884b6899d1568c1c39fab87",
+  "shard": "test-00000-of-00010.parquet",
+  "sha256": "3e7e347edf8a05d9a8046c1fdd63ab4d1e2bc1defa578cc0d8fd2b90940ab5dd",
+  "eligible": 379,
+  "n": 100,
+  "languages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "el"
+  ],
+  "selection": "First 100 common CELEX IDs ordered by SHA256 UTF-8 digest, 512 ICU word prefix per document. No stemming."
+}

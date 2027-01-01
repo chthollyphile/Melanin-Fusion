@@ -1,0 +1,32 @@
+[
+  {
+    "lyrics": "Warm rain settles on the quiet sea.",
+    "colors": [
+      {
+        "rain": "#c29771",
+        "background": "#ecf2ee",
+        "accent": "#998403"
+      },
+      {
+        "rain": "#c39772",
+        "background": "#0e2124",
+        "accent": "#b1bc93"
+      }
+    ]
+  },
+  {
+    "lyrics": "Cold rain settles on the quiet sea.",
+    "colors": [
+      {
+        "rain": "#639bc6",
+        "background": "#e0f3ff",
+        "accent": "#0087a2"
+      },
+      {
+        "rain": "#639cc6",
+        "background": "#001f1c",
+        "accent": "#00cff7"
+      }
+    ]
+  }
+]

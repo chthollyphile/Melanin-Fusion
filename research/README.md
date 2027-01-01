@@ -2,6 +2,10 @@
 
 作者 [chthollyphile](https://github.com/chthollyphile)。感谢 [furry-maimai-fork](https://github.com/furry-maimai-fork) 提供 Folia 主题缓存数据集，感谢所有为数据集贡献数据的 Folia Cloud Cache 用户。
 
+## 外部对照与多语言迁移
+
+[复核说明](benchmark/README.md)列出候选范围、数据集版本、任务边界和执行顺序。结果见 [comparisons](results/comparisons) 和 [SDK 1.2 候选版验证](results/fusion5/rendering-rc3.json)。用完整仓库的 `npm run paper` 可以从汇总数据生成报告。论文附带可脱机使用的[上下文着色示例](../demo/context.html)。
+
 ## 复核路径
 
 1. artifacts.json 中的 archive 是原始实验归档的 SHA-256，files 是当前发行 SDK 的逐文件指纹。发行包增加了许可、源码与论文，外层压缩包的 SHA-256 会与研究归档不同。

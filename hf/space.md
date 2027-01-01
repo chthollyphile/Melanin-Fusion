@@ -16,6 +16,12 @@ short_description: On-device text themes and contextual word colors
 
 **[Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) / [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)** · [chthollyphile](https://github.com/chthollyphile)
 
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+
+选择「同词异色」试试 **绿色苹果和红色苹果**。点击「交换红绿」，观察两处「苹果」如何随修饰词改变颜色。也可以直接编辑原文，关闭「随语境变色」进行对照。
+
+Open **Same word** to try “绿色苹果和红色苹果” (green apple and red apple). Swap the modifiers, turn contextual color off, or edit the sentence. [Download the offline comparison](context.html).
+
 Choose the first tab to generate a named pair of themes from text and optional cover colors. Choose the second to inspect ranked terms and per-occurrence colors. The page bundles both inference engines. Files and typed content are processed locally. The host still serves the page and may log normal requests. The page itself sends no lyrics or images to an inference server.
 
 **Shuffle** compares up to 12 seeds locally and favors palettes and names unlike recent choices. Use **Previous** to go back, or **Original** for the default. Enter a seed and variation amount to replay a result with the same text and cover settings. Exported JSON keeps the original schema. History stays in memory.

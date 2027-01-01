@@ -1,0 +1,168 @@
+{
+  "cases": [
+    {
+      "text": "绿色苹果",
+      "stable": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#e05345",
+          "dark": "#db5444"
+        }
+      ],
+      "local": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#8e985f",
+          "dark": "#8c985e"
+        }
+      ]
+    },
+    {
+      "text": "红色苹果",
+      "stable": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#cd2336",
+          "dark": "#d02938"
+        }
+      ],
+      "local": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#dd3838",
+          "dark": "#de3a39"
+        }
+      ]
+    },
+    {
+      "text": "绿色苹果和红色苹果",
+      "stable": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#d0403e",
+          "dark": "#d0433f"
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "light": "#d0403e",
+          "dark": "#d0433f"
+        }
+      ],
+      "local": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#8a935c",
+          "dark": "#8a935c"
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "light": "#dd413b",
+          "dark": "#dd423b"
+        }
+      ]
+    },
+    {
+      "text": "红色苹果和绿色苹果",
+      "stable": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#d0403e",
+          "dark": "#d0433f"
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "light": "#d0403e",
+          "dark": "#d0433f"
+        }
+      ],
+      "local": [
+        {
+          "start": 2,
+          "end": 4,
+          "light": "#de413b",
+          "dark": "#dd423b"
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "light": "#8e905b",
+          "dark": "#8e915b"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "link": "",
+      "choice": "all",
+      "n": 24,
+      "exact": 22,
+      "changed": 22,
+      "oriented": 22
+    },
+    {
+      "link": "",
+      "choice": "default",
+      "n": 24,
+      "exact": 20,
+      "changed": 20,
+      "oriented": 20
+    },
+    {
+      "link": "",
+      "choice": "off",
+      "n": 24,
+      "exact": 22,
+      "changed": 0,
+      "oriented": 0
+    },
+    {
+      "link": "的",
+      "choice": "all",
+      "n": 24,
+      "exact": 24,
+      "changed": 24,
+      "oriented": 24
+    },
+    {
+      "link": "的",
+      "choice": "default",
+      "n": 24,
+      "exact": 24,
+      "changed": 24,
+      "oriented": 24
+    },
+    {
+      "link": "的",
+      "choice": "off",
+      "n": 24,
+      "exact": 24,
+      "changed": 0,
+      "oriented": 0
+    }
+  ],
+  "benchmark": {
+    "chromium": "153.0.8010.12",
+    "engine": "simd",
+    "updates": {
+      "n": 2000,
+      "p50": 0.1,
+      "p95": 0.3
+    },
+    "batchMeans": {
+      "n": 100,
+      "p50": 0.115,
+      "p95": 0.165
+    }
+  }
+}

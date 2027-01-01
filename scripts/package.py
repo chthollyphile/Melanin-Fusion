@@ -40,6 +40,26 @@ def sdk(name):
         assert digest(b)==info['sha256'] and len(b)==info['bytes'],p
         dat[p]=b
     return dat
+def published_system():
+    # The 1.1 SDK and demo source archives must rebuild from the released modules even
+    # when the development checkout includes an unpromoted full-song implementation.
+    import re
+    prefix='source/system/'
+    paths=['src/cover.mjs','src/palette.mjs','src/generate.mjs']
+    for number,parts in [(2,'post.mjs runs/bank.json runs/table.json'),(3,'heads.mjs'),
+        (4,'guide.mjs heads.mjs summary.mjs runs/char.json runs/song.mjs'),
+        (5,'sdk.mjs tokens.mjs variants.mjs runs/bank.json runs/nano.mjs runs/shared.mjs runs/weights.json')]:
+        paths.extend(f'experiments/Melanin-Fusion-{number}/'+part for part in parts.split())
+    items=material([prefix+p for p in paths])|tree(prefix+'compat11')
+    for path in paths:
+        snapshot=prefix+'compat11/'+Path(path).name
+        if snapshot in items:items[prefix+path]=items[snapshot]
+    name=prefix+'experiments/Melanin-Fusion-5/runs/nano.mjs'
+    code=items[name].split(b'// The full lyrics branch shares')[0]
+    code,count=re.subn(rb'function localPaint\([\s\S]*?\n}\n',lambda _:items[prefix+'compat11/localPaint.mjs'],code)
+    assert count==1
+    items[name]=code.rstrip()+b'\n'
+    return items
 def source(kind):
     items=docs|material(['package.json','package-lock.json','source/README.md','scripts/kernels.mjs','source/kernels/simd.c'])
     if kind==M:
@@ -47,13 +67,13 @@ def source(kind):
     else:
         items.update(tree('source/folia'))
     if kind!=M:
-        items.update(sdk(F)|tree('source/system')|tree('source/kernels')|material(['scripts/rebuild.mjs']))
+        items.update(sdk(F)|published_system()|tree('source/kernels')|material(['scripts/rebuild.mjs']))
     if kind!=F:
-        items.update(sdk(M)|material(['scripts/malvi.mjs']))
+        items.update(sdk(M)|material(['scripts/malvi.mjs','scripts/context.mjs','demo/context.mjs','demo/context.template.html']))
     if kind==S:
         items.update(material(['demo/lab.mjs','demo/shell.html','demo/style.css','scripts/demo.mjs']))
     config=json.loads(items['package.json'])
-    cmds=['node scripts/'+n+'.mjs' for n in ['rebuild','malvi','demo'] if 'scripts/'+n+'.mjs' in items]
+    cmds=['node scripts/'+n+'.mjs' for n in ['rebuild','malvi','demo','context'] if 'scripts/'+n+'.mjs' in items]
     config['scripts']={'build':' && '.join(cmds),'kernels':'node scripts/kernels.mjs'}
     items['package.json']=(json.dumps(config,indent=2)+'\n').encode()
     items['README.md']=b'# Corresponding source\n\nSee [source/README.md](source/README.md). Run npm ci and npm run build with Node 22+. See [license scope](LICENSE.md) and [credits](NOTICE.md).\n'
@@ -76,11 +96,12 @@ for name,slug in [(F,'fusion5'),(M,'malvi6')]:
     items=docs|paper|{'README.md':raw('hf/'+name+'.md'),'LICENSE':docs['licenses/CC-BY-NC-ND-4.0.txt'],'source.zip':source(name)}
     items.update({Path(k).name:v for k,v in sdk(name).items()})
     items.update({'results/'+Path(k).name:v for k,v in tree('research/results/'+slug).items()})
+    if name==M:items['context.html']=raw('demo/context.html')
     push_local(name,items)
 code=source(S)
 put('demo/source.zip',code)
-push_local(S,docs|paper|{'README.md':raw('hf/space.md'),'index.html':raw('demo/index.html'),'source.zip':code,'LICENSE':docs['licenses/MIT.txt']})
-research=docs|paper|tree('research')|tree('paper')|tree('output/figures')|material(['scripts/paper.py'])
+push_local(S,docs|paper|{'README.md':raw('hf/space.md'),'index.html':raw('demo/index.html'),'context.html':raw('demo/context.html'),'source.zip':code,'LICENSE':docs['licenses/MIT.txt']})
+research=docs|paper|tree('research')|tree('paper')|tree('output/figures')|material(['scripts/paper.py','demo/context.html','demo/context.mjs','demo/context.template.html','scripts/context.mjs'])
 research['SHA256SUMS']=checks(research)
 put(out/'Folia-Research.zip',archive(research))
 main=docs|paper|{'README.md':raw('BUNDLE.md')}

@@ -58,3 +58,31 @@ const data=JSON.stringify({text,cover,power,effective:guided.guide.power,tokens:
 if(process.argv.includes('--refresh'))fs.writeFileSync('paper/trace.json',data);
 else assert.equal(data,read('paper/trace.json'));
 console.log('Two official SDKs and both color paths agree.');
+
+// Compare the bounded theme with the optional occurrence map on the same public line.
+const occurrence=render.paintLyrics({
+    lightBackground:plain.theme.light.backgroundColor,
+    darkBackground:plain.theme.dark.backgroundColor,
+});
+const spans=occurrence.spans.map(({start,end,paletteIndex,importance})=>({
+    text:text.slice(start,end),start,end,score:compact(importance),
+    light:occurrence.palette.light[paletteIndex],dark:occurrence.palette.dark[paletteIndex]
+}));
+assert.deepEqual(spans.map(x=>x.text),['Even','the','rain','whispers','Take care']);
+const mapped=JSON.stringify(spans,null,2)+'\n';
+if(process.argv.includes('--refresh'))fs.writeFileSync('paper/occurrences.json',mapped);
+else assert.equal(mapped,read('paper/occurrences.json'));
+
+// Change one modifier while keeping the target word, position and punctuation fixed.
+const mood=['Warm','Cold'].map(modifier=>{
+    const lyrics=modifier+' rain settles on the quiet sea.';
+    const {theme}=deployed.generate({lyrics});
+    const word=malvi.analyze(lyrics,{contextual:true}).occurrences.find(x=>x.word==='rain');
+    assert.equal(lyrics.slice(word.start,word.end),'rain');
+    return {lyrics,colors:['light','dark'].map(side=>({
+        rain:word[side],background:theme[side].backgroundColor,accent:theme[side].accentColor,
+    }))};
+});
+const examples=JSON.stringify(mood,null,2)+'\n';
+if(process.argv.includes('--refresh'))fs.writeFileSync('paper/mood.json',examples);
+else assert.equal(examples,read('paper/mood.json'));

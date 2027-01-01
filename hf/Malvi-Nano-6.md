@@ -18,6 +18,12 @@ tags:
 
 **[chthollyphile](https://github.com/chthollyphile) · Folia · Contextual phrase ranking and word color**
 
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+
+在「绿色苹果和红色苹果」中，同一名词出现两次。开启 `contextual: true` 后，按 `occurrences` 的起止位置取色，两处「苹果」就能各自响应附近的修饰词。[下载离线对照页](context.html)。
+
+To keep repeated words distinct, render the spans in `analyze(text, { contextual: true }).occurrences`. The type-level keyword list has a single color pair for each word.
+
 从原文提取关键词、短语、出现位置和明暗词色，或直接给一组词上色。正式配置为 versewide-431。独立使用时无需整曲主题模型。
 
 A standalone JavaScript module for keyword extraction, UTF-16 text spans and foreground colors. It uses two attention heads, relative positions and up to eight neighboring terms to rerank a shortlist. Compact lexical and character representations are embedded. There is no runtime dependency on MiniLM or an inference server.

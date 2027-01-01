@@ -18,6 +18,8 @@ tags:
 
 **[chthollyphile](https://github.com/chthollyphile) · Folia · Joint on-device theme generation**
 
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+
 输入原文，输出成对命名的明暗主题、八个界面颜色和关键词颜色。可将封面提取出的代表色作为引导。适合音乐播放器和文本阅读器的本地主题预览。每个主题输出可独立保存。
 
 This JavaScript model maps text to paired light and dark themes with names, palettes and highlighted terms. It shares final contextual phrase states with Malvi-Nano-6. It already includes the components it uses. There is no second model download. Language tags indicate supported input examples, not equal accuracy across languages.

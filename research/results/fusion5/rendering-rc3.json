@@ -1,0 +1,210 @@
+{
+  "snapshot": 17328,
+  "split": "validation",
+  "n": 500,
+  "sha": "2aafd165ad7b525ccfdd6bcc411edfd344a13ad65f8d806234e77ec8855eed4f",
+  "model": "1.2.0-rc.3",
+  "baseline": 1000,
+  "accentTotal": 2000,
+  "accentChanged": 1363,
+  "wordTotal": 31540,
+  "wordChanged": 15263,
+  "textMaps": 500,
+  "textSpans": 139109,
+  "phrases": 8082,
+  "tokens": 148838,
+  "covered": 148838,
+  "ranks": 500,
+  "stable": 500,
+  "contrastMin": 3.2000019753672375,
+  "underFloor": 0,
+  "design": "D4 validation only. Compare SDK 1.1.0 and 1.2.0-rc.3 at chroma zero, then compare theme colors at 0 and 0.5, with and without available cover guidance. Count both sides. Evaluate full maps against text-only backgrounds. Check every complete Nano token interval for containment in a single returned span.",
+  "perScript": {
+    "nano5": {
+      "Han": {
+        "songs": 255,
+        "reference": 4502,
+        "predicted": 4060,
+        "matched": 2602,
+        "f1": 0.6078019154403177,
+        "joint_f1": 0.45012847465545436
+      },
+      "Hangul": {
+        "songs": 12,
+        "reference": 193,
+        "predicted": 158,
+        "matched": 64,
+        "f1": 0.3646723646723647,
+        "joint_f1": 0.21652421652421652
+      },
+      "Kana-rich": {
+        "songs": 63,
+        "reference": 1081,
+        "predicted": 1006,
+        "matched": 594,
+        "f1": 0.5692381408720651,
+        "joint_f1": 0.3612841399137518
+      },
+      "Latin": {
+        "songs": 163,
+        "reference": 2648,
+        "predicted": 2583,
+        "matched": 1709,
+        "f1": 0.6534123494551711,
+        "joint_f1": 0.36857197476581915
+      },
+      "Other": {
+        "songs": 7,
+        "reference": 106,
+        "predicted": 112,
+        "matched": 69,
+        "f1": 0.6330275229357798,
+        "joint_f1": 0.3669724770642202
+      }
+    },
+    "nano6": {
+      "Han": {
+        "songs": 255,
+        "reference": 4502,
+        "predicted": 4061,
+        "matched": 2823,
+        "f1": 0.6593483592198995,
+        "joint_f1": 0.4879131145626533
+      },
+      "Hangul": {
+        "songs": 12,
+        "reference": 193,
+        "predicted": 178,
+        "matched": 72,
+        "f1": 0.3881401617250674,
+        "joint_f1": 0.215633423180593
+      },
+      "Kana-rich": {
+        "songs": 63,
+        "reference": 1081,
+        "predicted": 1008,
+        "matched": 630,
+        "f1": 0.6031594064145525,
+        "joint_f1": 0.3752991862134993
+      },
+      "Latin": {
+        "songs": 163,
+        "reference": 2648,
+        "predicted": 2581,
+        "matched": 1787,
+        "f1": 0.6834958883151654,
+        "joint_f1": 0.3908969210174029
+      },
+      "Other": {
+        "songs": 7,
+        "reference": 106,
+        "predicted": 111,
+        "matched": 68,
+        "f1": 0.6267281105990783,
+        "joint_f1": 0.3778801843317972
+      }
+    }
+  },
+  "grouping": "Group at least 10% kana among alphabetic characters first. Then choose the largest count in Han, Latin, Hangul and the remainder. Python Unicode names with initial CJK, LATIN, HANGUL, HIRAGANA and KATAKANA, in that tie order for the three named plurality groups. Original full-text Malvi evaluation, limit 16 at 0.15, no backgrounds.",
+  "files": {
+    "Melanin-Fusion-5/cli.mjs": {
+      "bytes": 1305,
+      "sha256": "e181f0b76da134c3231dc279eadb2f92848234fcc314d858f3e7f1727db6d096"
+    },
+    "Melanin-Fusion-5/foliaTheme.d.mts": {
+      "bytes": 3854,
+      "sha256": "3bab66521b0e8ed6d4a1b9a4953f60e38311b08fab0c4403161c4670b3edf5c9"
+    },
+    "Melanin-Fusion-5/foliaTheme.mjs": {
+      "bytes": 338096,
+      "sha256": "bad2b8b7ca596a5a0c2f9c291fbb9562f32cdfddc19c8c1cd85badfed881171c"
+    },
+    "Melanin-Fusion-5/weights.bin": {
+      "bytes": 3619499,
+      "sha256": "b0c54b92bb728dee0f77d2951b11e954c4bb4c0b51fcf61dfd9943fd38e5dec6"
+    },
+    "Melanin-Fusion-5/weights.mjs": {
+      "bytes": 1423,
+      "sha256": "81b9a3fe5d04924d35de7bb0880d4eafae682bfb04723b9a117345a57b0ee9a2"
+    }
+  },
+  "worker": {
+    "protocol": "29-line synthetic mixed-script fixture in scripts/workerSdk12.mjs, 24 warm-ups and 120 timed calls per operation. Each row times one stage independently.",
+    "chromium": "153.0.8010.12",
+    "backend": "wasm",
+    "n": 120,
+    "cold": {
+      "load": 102.89999997615814,
+      "theme": 70.60000002384186,
+      "map": 4.799999952316284
+    },
+    "ms": {
+      "candidate": {
+        "p50": 3.8,
+        "p95": 4.7,
+        "p99": 4.9,
+        "over50": 0
+      },
+      "original": {
+        "p50": 4,
+        "p95": 4.7,
+        "p99": 5.3,
+        "over50": 0
+      },
+      "prepareLyrics": {
+        "p50": 1.4,
+        "p95": 1.7,
+        "p99": 2.4,
+        "over50": 0
+      },
+      "fillFirst": {
+        "p50": 1.6,
+        "p95": 2,
+        "p99": 2.9,
+        "over50": 0
+      },
+      "fillCached": {
+        "p50": 0.1,
+        "p95": 0.2,
+        "p99": 0.2,
+        "over50": 0
+      },
+      "prepare": {
+        "p50": 3.4,
+        "p95": 4,
+        "p99": 4.6,
+        "over50": 0
+      },
+      "full": {
+        "p50": 1.2,
+        "p95": 1.4,
+        "p99": 1.6,
+        "over50": 0
+      },
+      "same": {
+        "p50": 0,
+        "p95": 0.1,
+        "p99": 0.1,
+        "over50": 0
+      },
+      "reroll": {
+        "p50": 0.5,
+        "p95": 0.7,
+        "p99": 2.6,
+        "over50": 0
+      },
+      "echo": {
+        "p50": 0,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791
+      },
+      "send": {
+        "p50": 0.19999992847442627,
+        "p95": 0.40000009536743164,
+        "p99": 0.7999999523162842
+      }
+    },
+    "maxImportanceError": 1.1102230246251565e-16,
+    "deltaP95": 0
+  }
+}

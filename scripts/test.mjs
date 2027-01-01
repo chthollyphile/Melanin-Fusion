@@ -120,7 +120,31 @@ try{
     await q('power').press('End');
     await q('image').setInputFiles({name:'neutral.png',mimeType:'image/png',buffer:Buffer.from(gray,'base64')});
     await p.getByText('使用文字配色',{exact:true}).waitFor({timeout:4000});
+    await q('apples').click();
+    assert.equal(await q('text').inputValue(),'绿色苹果和红色苹果');
+    assert(await q('context').isChecked());
+    const apples=async()=> (await download()).occurrences.filter(x=>x.word==='苹果').map(x=>x.rawLight);
+    assert.deepEqual(await apples(),['#8a935c','#dd413b']);
+    assert.equal(await q('terms').locator('button').filter({hasText:'苹果'}).count(),2);
+    await q('terms').locator('button').filter({hasText:'苹果'}).last().click();
+    assert.equal(await p.locator('[data-picked][data-start="7"]').count(),2);
+    assert.equal(await p.locator('[data-picked]').count(),2);
+    await q('swapApple').click();
+    assert.deepEqual(await apples(),['#de413b','#8e905b']);
+    await q('context').uncheck();
+    assert.deepEqual(await apples(),['#d0403e','#d0403e']);
+    await q('sample').click();
+    await q('text').fill('绿色苹果');
+    assert.deepEqual(await apples(),['#8e985f']);
+    await q('text').fill('红色苹果');
+    assert.deepEqual(await apples(),['#dd3838']);
+    for(const width of [360,390,820,1380]){
+        await p.setViewportSize({width,height:900});
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
     await q('nano').click();assert(await q('variants').isHidden());await q('lang').click();
+    assert.equal(await q('text').inputValue(),lyrics);
+    assert(!await q('context').isChecked());
     const result=await download();
     const expected=malvi.analyze(lyrics,{lightBackground:'#fff8ed',darkBackground:'#122f37',minContrast:4.5});
     assert.deepEqual(result.wordColors,expected.wordColors);

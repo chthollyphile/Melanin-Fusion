@@ -5,6 +5,11 @@ import * as nano from '../models/Malvi-Nano-6/malvi6.mjs';
 const el=id=>document.getElementById(id), ctx=el('painting').getContext('2d');
 const node=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
 const labels={
+ same:['同词异色','Same word'],apples:['两个「苹果」，两种词色。点「交换红绿」或直接编辑原文。','Two apples, two colors. Swap the modifiers or edit the text.'],
+ appleTitle:['绿色苹果和红色苹果','Green apple and red apple'],reversed:['红色苹果和绿色苹果','Red apple and green apple'],appleNote:['图 9 · 关闭「随语境变色」比较两处词色。','Figure 9 · Toggle contextual color to compare the two occurrences.'],
+ compare:['并排对照 ↗','Compare side by side ↗'],swap:['交换红绿','Swap red and green'],resetApple:['重置示例','Reset example'],
+ occurrences:['按出现位置着色','Colors by occurrence'],positions:['处','spans'],
+ detail:['点击词条可定位单次出现。预览校正了对比度，色值列表保留原始预测。','Select an occurrence to locate it. Previews adjust contrast. Codes show raw predictions.'],
  seed:['种子','Seed'],diversity:['变化幅度','Variation'],reroll:['换一版','Shuffle'],back:['上一版','Previous'],original:['还原原版','Original'],
  invalid:['种子应为 0 到 4294967295 之间的整数。','Enter an integer from 0 to 4294967295.'],
  start:['原版不受幅度影响，点击「换一版」预览变化。','Shuffle to use this amount. Seed 0 keeps the original.'],
@@ -24,6 +29,8 @@ const labels={
  grant:['模型公共许可不授权分享改编模型。chthollyphile/folia-major 官方发行另有特许，其他 fork 不自动享有。','The public model license does not cover sharing adaptations. The separate grant for official chthollyphile/folia-major releases does not extend automatically to forks.'],
  thanks:['感谢','Thanks to'],thanks2:['提供 Folia 主题缓存数据集，并感谢所有为数据集贡献数据的 Folia Cloud Cache 用户。','for providing the Folia theme cache dataset and to every Folia Cloud Cache user who contributed data.']
 };
+const appleLine='绿色苹果和红色苹果';
+let priorText='',appleText=appleLine,priorContext=false,appleContext=true;
 const examples=['细雨越过长堤，傍晚的灯一盏盏亮起。\n白鹭掠过水面，耳边只剩潮汐。\n远处的蓝色列车，驶进山与海之间。\n我把橘色的云，悄悄收进信笺。','A copper moon above the quiet pier,\nthe last ferry folds a silver wake.\nWarm light gathers in the windows,\nwhile the river carries winter away.','旧书店门口的紫藤，\n在风里摇晃着一串小小的铃铛。\n从泛黄的书页里落下，\n一张通往春天的车票。'];
 const lists=['温暖的\n海\n与\n冰冷的\n海','golden\nclouds\nabove\nquiet\nwater','粉色的\n花\n与\n淡紫的\n花'];
 let lang=0,mode='fusion',idx=0,manual=false,saved='',list=lists[0],colorList=[],choice=-1,active=true,data,cache,key,seq=0,importSeq=0;
@@ -63,7 +70,7 @@ function card(title,side,bg,fg,acc,spans,text){
  for(const item of spans){
     if(item.start<pos)continue;
     area.append(text.slice(pos,item.start));const mark=node('span',text.slice(item.start,item.end));
-    mark.style.color=side?item.dark:item.light;mark.dataset.word=item.word;area.append(mark);pos=item.end;
+    mark.style.color=side?item.dark:item.light;mark.dataset.word=item.word;mark.dataset.start=String(item.start);area.append(mark);pos=item.end;
  }
  area.append(text.slice(pos));box.append(line,node('h2',title),area);
  const strip=node('div','','strip');
@@ -73,8 +80,8 @@ function card(title,side,bg,fg,acc,spans,text){
  }
  box.append(strip);return box;
 }
-function markTerms(w){
- for(const s of document.querySelectorAll('[data-word]'))s.toggleAttribute('data-picked',s.dataset.word===w);
+function markTerms(w,start){
+ for(const s of document.querySelectorAll('[data-word]'))s.toggleAttribute('data-picked',s.dataset.word===w&&(start===undefined||s.dataset.start===String(start)));
 }
 // Keep only recent seed numbers in memory. Re-evaluate them under the current cover
 // settings so a slider move never counts as a new theme.
@@ -121,6 +128,9 @@ function shuffle(){
 }
 function render(){
  const text=el('text').value.trim(),isTheme=mode==='fusion';
+ if(mode==='apples')document.querySelector('[data-t=appleTitle]').textContent=t(text===appleLine?'appleTitle':text==='红色苹果和绿色苹果'?'reversed':'occurrences');
+ el('panels').classList.toggle('shortSample',mode==='apples'&&text.length<=14);
+ el('swapApple').disabled=!/[红绿]/u.test(text);
  el('amount').textContent=el('diversity').value+'%';
  el('reroll').disabled=true;
  el('back').disabled=!recent.length;
@@ -162,8 +172,11 @@ function render(){
             terms=data=nano.colorize(words,opts);
             spans=terms.map(item=>{const start=text.indexOf(item.word,offset);offset=start+item.word.length;return {...item,start,end:offset}});
         }else{
-            data=nano.analyze(text,{...opts,threshold:+el('cut').value/100,limit:16,phrases:el('phrases').checked});
-            terms=data.keywords;spans=data.occurrences.slice().sort((a,b)=>a.start-b.start);
+            data=nano.analyze(text,mode==='apples'?{...opts,separateColors:false}:
+                {...opts,threshold:+el('cut').value/100,limit:16,phrases:el('phrases').checked});
+            spans=data.occurrences.slice().sort((a,b)=>a.start-b.start);
+            // The demo compares occurrences. Collapsing by word would hide the second apple.
+            terms=mode==='apples'?spans:data.keywords;
         }
         pal=[{backgroundColor:opts.lightBackground,primaryColor:'#334041',name:t('day')},{backgroundColor:opts.darkBackground,primaryColor:'#dde9ee',name:t('night')}];
     }
@@ -171,13 +184,16 @@ function render(){
         const strip=isTheme?[v.backgroundColor,v.primaryColor,v.secondaryColor,v.accentColor]:terms.map(x=>i?x.dark:x.light);
         return card(v.name,i,v.backgroundColor,v.primaryColor,strip.slice(0,16),spans,text);
     }));
-    el('total').textContent=terms.length+' '+t('words');
+    el('total').textContent=terms.length+' '+t(mode==='apples'?'positions':'words');
     if(!terms.length)el('terms').textContent=t('none');
     for(const x of terms){
         const b=node('button'),chip=node('i');
         b.append(chip,document.createTextNode(x.word));chip.style.background='linear-gradient(90deg,'+x.light+' 50%,'+x.dark+' 50%)';
-        if(x.score!==undefined)b.append(node('small',x.score.toFixed(2)));
-        b.title=x.light+' / '+x.dark;b.onclick=()=>{markTerms(x.word);el('status').textContent=x.word+' · '+b.title};
+        if(mode==='apples'){
+            chip.style.background='linear-gradient(90deg,'+x.rawLight+' 50%,'+x.rawDark+' 50%)';
+            b.append(node('small','['+x.start+', '+x.end+')  '+x.rawLight.toUpperCase()+' / '+x.rawDark.toUpperCase()));
+        }else if(x.score!==undefined)b.append(node('small',x.score.toFixed(2)));
+        b.title=mode==='apples'?x.rawLight+' / '+x.rawDark:x.light+' / '+x.dark;b.onclick=()=>{markTerms(x.word,mode==='apples'?x.start:undefined);el('status').textContent=x.word+' · '+b.title};
         el('terms').append(b);
     }
     el('runtime').textContent=isTheme?'THEME  /  05':'WORD  /  06  ·  '+nano.backend().toUpperCase();
@@ -189,20 +205,40 @@ function show(){
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  el('lang').textContent=lang?'中文':'EN';
  el('variants').hidden=mode!=='fusion';
- el('hint').textContent=t(mode);el('cover').hidden=mode==='nano';el('opts').hidden=mode==='fusion';
- el('selection').hidden=manual;document.querySelector('label[for=text]').textContent=t(manual?'list':'input');
- for(const id of ['fusion','nano'])el(id).setAttribute('aria-pressed',String(id===mode));
+ const apples=mode==='apples';
+ el('appleBar').hidden=!apples;
+ el('manualOpt').hidden=el('separateOpt').hidden=apples;
+ el('sample').textContent=t(apples?'resetApple':'sample');
+ el('rank').textContent=t(apples?'occurrences':'rank');
+ el('note').textContent=t(apples?'detail':'note');
+ el('hint').textContent=t(mode);el('cover').hidden=mode!=='fusion';el('opts').hidden=mode==='fusion';
+ el('selection').hidden=manual||apples;document.querySelector('label[for=text]').textContent=t(manual?'list':'input');
+ for(const id of ['fusion','nano','apples'])el(id).setAttribute('aria-pressed',String(id===mode));
  render();
 }
 function switchMode(name,words){
+ if(name!==mode||words!==manual)importSeq++;
+ if(mode==='apples'&&name!=='apples'){
+    appleText=el('text').value;appleContext=el('context').checked;
+    el('text').value=priorText;el('context').checked=priorContext;
+ }
  if(manual!==words){
     if(words){saved=el('text').value;el('text').value=list}else{list=el('text').value;el('text').value=saved}
     manual=words;el('manual').checked=words;el('context').checked=words;
+ }
+ if(name==='apples'&&mode!=='apples'){
+    priorText=el('text').value;priorContext=el('context').checked;
+    el('text').value=appleText;el('context').checked=appleContext;
  }
  mode=name;show();
 }
 el('lang').onclick=()=>{lang=1-lang;show()};
 el('fusion').onclick=()=>switchMode('fusion',false);el('nano').onclick=()=>switchMode('nano',manual);
+el('apples').onclick=()=>switchMode('apples',false);
+el('swapApple').onclick=()=>{
+ el('text').value=el('text').value.replace(/[红绿]/gu,c=>c==='红'?'绿':'红');
+ render();
+};
 el('manual').onchange=()=>switchMode('nano',el('manual').checked);
 el('clear').onclick=()=>{active=false;render()};el('auto').onclick=()=>{active=true;choice=-1;render()};
 el('reroll').onclick=shuffle;
@@ -213,7 +249,9 @@ el('diversity').oninput=()=>{
     render();
     if(data&&seedValue()===0&&+el('diversity').value)el('status').textContent=t('start');
 };
-el('sample').onclick=()=>{resetVariants();idx=(idx+1)%examples.length;el('text').value=(manual?lists:examples)[idx];render()};
+el('sample').onclick=()=>{
+ if(mode==='apples'){el('text').value=appleLine;el('context').checked=true;render();return}
+ resetVariants();idx=(idx+1)%examples.length;el('text').value=(manual?lists:examples)[idx];render()};
 el('image').onchange=async e=>{
  const f=e.target.files[0],ticket=++seq;if(!f)return;
  try{
@@ -240,6 +278,7 @@ el('save').onclick=()=>{
  a.href=url;a.download=mode==='fusion'?'Melanin-Fusion-5'+variant+'.json':'Malvi-Nano-6.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 let timer;
-el('text').oninput=()=>{el('save').disabled=true;el('reroll').disabled=true;clearTimeout(timer);timer=setTimeout(render,130)};
+el('text').oninput=()=>{if(mode==='apples'){render();return}el('save').disabled=true;el('reroll').disabled=true;clearTimeout(timer);timer=setTimeout(render,130)};
 for(const id of ['context','separate','phrases','power','cut'])el(id).oninput=render;
-el('text').value=examples[0];artwork();swatches();show();
+el('text').value=examples[0];artwork();swatches();
+if(location.hash==='#apples')switchMode('apples',false);else show();

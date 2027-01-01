@@ -1,8 +1,8 @@
 # Folia Models
 
-**[chthollyphile](https://github.com/chthollyphile)** · 本地推理 · JavaScript / WebAssembly · [Key Phrases Color the Whole Song](output/pdf/Folia-Models.pdf)
+**[chthollyphile](https://github.com/chthollyphile)** · 本地推理 · JavaScript / WebAssembly · [Coloring Language in Under Four Megabytes](output/pdf/Folia-Models.pdf)
 
-[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [同词异色 · 绿色苹果和红色苹果](https://itamiarika-folia-color-lab.static.hf.space/context.html) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
 
 [在线体验 Malvi Type](https://malvi.cielaniska.top/) · [离线 Demo](demo/index.html) · [中文交互图解](demo/trace.html) · [模型与代码许可](LICENSE.md) · [官方商业特许](OFFICIAL-GRANT.md) · [实验记录](research/README.md) · [Hugging Face 交接](RELEASE.md)
 
@@ -50,6 +50,8 @@ node models/Malvi-Nano-6/cli.mjs analyze lyrics.txt
 - [500 首验证歌](research/README.md)中，纯文字跨歌近重复率从 13.40% 降至 3.68%，配色误差从 5.06 升至 5.61。变体用于探索。默认输出保留原模型的判断，未重训或修改权重。复用已编码歌曲后单个变体的批内平均耗时中位数为 0.175 ms，未计页面挑选和渲染。
 
 ## 研究结果
+
+新版[英文论文](output/pdf/Folia-Models.pdf)第 7–10 页给出两个模型的训练过程与选模依据，第 11–15 页比较外部方法和多语言迁移。第 14 页的[同词异色实验](demo/context.html)可以离线运行。第 16–17 页保留内部基线与消融，第 18–19 页分别给出整曲推理、复用状态和全文着色的计时。[实验协议与复核方式](research/benchmark/README.md)区分公开测试材料与需要原 D4 环境的实验。
 
 在 D4 的 500 首测试歌上，第五版相对于 Fusion-4 原候选，歌词与色板的配对增益从 1.7738 升至 1.8610。每 1,000 个标题中的不同名称从 633 增至 798，主要得益于复用惩罚。词与词色联合 F1 为 37.86%，略低于原候选的 37.99%。独立 Nano 6 相比 Nano 5 的关键词 F1 从 59.03% 升至 63.20%。背景与任务不同，不能跨任务直接比较联合 F1。
 

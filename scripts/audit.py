@@ -47,7 +47,7 @@ documented={'source/folia/src/'+p:role for p,role in rows}
 assert sorted(documented)==inputs['sources']
 assert sorted(p for p,v in documented.items() if v=='Both SDKs')==inputs['malvi']
 assert sorted(p for p,v in documented.items() if 'eliminated' not in v)==inputs['fusion']
-for demo in ['demo/index.html','demo/trace.html']:
+for demo in ['demo/index.html','demo/trace.html','demo/context.html']:
     assert Path('licenses/MIT.txt').read_bytes() in Path(demo).read_bytes()
 cards={}
 for repo in sorted((root/'huggingface').iterdir()):
@@ -66,8 +66,11 @@ for repo in sorted((root/'huggingface').iterdir()):
         with ZipFile(repo/'source.zip') as z:z.extractall(base)
         files=sorted(p.relative_to(base).as_posix() for p in (base/'source/folia/src').rglob('*.ts'))
         assert files==inputs['malvi' if repo.name=='Malvi-Nano-6' else 'sources']
-        for step in ['rebuild','malvi','demo']:
+        for step in ['rebuild','malvi','demo','context']:
             if (base/('scripts/'+step+'.mjs')).exists():run(['node','scripts/'+step+'.mjs'],base)
+        if space or repo.name=='Malvi-Nano-6':
+            assert (base/'demo/context.html').read_bytes()==(repo/'context.html').read_bytes()==Path('demo/context.html').read_bytes()
+        assert not list((base/'source/system').rglob('lyrics.mjs'))
         if space:
             assert (base/'demo/index.html').read_bytes()==(repo/'index.html').read_bytes()
         if repo.name=='Melanin-Fusion-5':
@@ -76,12 +79,21 @@ for repo in sorted((root/'huggingface').iterdir()):
 assert len(cards)==3
 pdf=PdfReader('output/pdf/Folia-Models.pdf')
 text=' '.join(' '.join(page.extract_text() for page in pdf.pages).split())
-assert not re.search('[一-鿿]',text)
-assert pdf.metadata.title=='Key Phrases Color the Whole Song'
+# The only non-English text in the paper is the original Chinese input to the reversal test.
+samples=json.loads(Path('research/results/comparisons/apples.json').read_bytes())['cases']
+assert [i for i,p in enumerate(pdf.pages) if re.search('[一-鿿]',p.extract_text())]==[13]
+sample=''.join(pdf.pages[13].extract_text().split())
+for case in samples[2:]:
+    assert case['text'] in sample
+    assert all(item[k].upper() in sample for item in case['local'] for k in ('light','dark'))
+assert pdf.metadata.title=='Coloring Language in Under Four Megabytes'
+assert pdf.metadata.title in ' '.join(pdf.pages[0].extract_text().split())
+for name in ['CITATION.cff','paper/citation.bib','README.md','demo/trace.html','hf/space.md','hf/Malvi-Nano-6.md','hf/Melanin-Fusion-5.md']:
+    assert pdf.metadata.title in Path(name).read_text(encoding='utf-8'),name
 assert 'MODEL ARCHITECTURE' in pdf.pages[1].extract_text()
 assert 'WORKED EXAMPLE' in pdf.pages[3].extract_text()
 arch=json.loads(Path('paper/architecture.json').read_bytes())
-assert len(pdf.pages)==10
+assert len(pdf.pages)==20
 for i,name,labels in [(4,'Malvi-Nano-6',('nanoDense','nanoRank')),(5,'Melanin-Fusion-5',('dense','joint','shared','prior','corrections'))]:
     page=''.join(pdf.pages[i].extract_text().split())
     assert name in page and 'INTERNALARCHITECTURE' in page
@@ -112,3 +124,26 @@ for g in ['text','cover']:
     assert p[g]['versus-around']['gain']['ci95'][0]>0
 assert p['text']['F5']['names']['unique']==798
 print('English paper, aggregates, source archives and checksums OK')
+
+# Agreement checks for tables and the evidence used to draw the new figures.
+bench=Path('research/results/comparisons')
+a=json.loads((bench/'d4-rank.json').read_bytes())['results']['all']
+e=json.loads((bench/'legal-rank.json').read_bytes())['results']
+assert a['nano']['f1']==m['models']['nano6']['full']['f1']
+assert sum(e[k]['nano']['hits'] for k in ['en','fr','de','es','it','el'])==e['all']['nano']['hits']==56
+assert all(abs(r['f1']-2*r['hits']/max(1,r['predicted']+r['reference']))<1e-10 for group in [a,e['all']] for r in group.values())
+record=json.loads((bench/'palette.json').read_bytes())['fusion']
+assert abs(record['gain']-p['text']['F5']['palette']['gain'])<1e-6
+curve=json.loads(Path('paper/training.json').read_bytes())['nano']['validationScore']
+assert len(curve)==49 and curve.index(max(curve))+1==25
+assert all((Path('output/figures')/(key+'.svg')).is_file() for key in ['training','epochs','context','multilingual','same-word','palettes','intervals','coverage'])
+assert all(x in text for x in ('0.175','EUROPA','Figure 9','3,964,177','1.25%','0.1 ms'))
+print('Transfer, reversal tests, compression and selected checkpoint OK')
+
+runs=json.loads(Path('research/results/fusion5/extra.json').read_bytes())
+traces=[x['loss'] for x in runs if x['mode']=='align']
+assert len(traces)==3
+for step in range(3):
+    for task in [0,1]:
+        value=sum(log[step][task] for log in traces)/3
+        assert f'{value:.3f}' in pdf.pages[8].extract_text()

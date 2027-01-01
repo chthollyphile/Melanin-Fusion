@@ -21,3 +21,11 @@ h2{font:600 clamp(25px,2.65vw,40px)/1.4 Georgia,"STZhongsong","SimSun",serif;let
 .amount,.seed{color:#475f55;font-size:13px;white-space:nowrap}#seed,#amount{font:14px/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}#seed{width:12ch;border-radius:6px;border:1px solid #c2ccc6;padding:5px 6px;background:#f7f6f1;color:#183b35}#seed[aria-invalid=true]{border-color:#b04428}#amount{width:4ch;text-align:right}#diversity{width:clamp(85px,8vw,135px);margin:0}
 @media(max-width:810px){.amount{flex:1}#diversity{width:auto;min-width:55px;flex:1}}
 @media(max-width:690px){#variants{gap:10px;padding:12px}.actions{width:100%}.actions #original{margin-left:auto}#seed{font-size:16px}.amount{min-width:175px}.seed,.amount{justify-content:space-between}.seed{flex:1}}
+
+#apples i,#apples i:after{display:inline-block;width:12px;height:12px;background:#859254;border-radius:50%;vertical-align:baseline}#apples i{position:relative;margin-right:15px}#apples i:after{content:"";position:absolute;left:9px;top:0;background:#d94439}
+#appleBar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:15px 18px;margin-bottom:14px;background:#fffefa;border:1px solid #dbe0d9;border-radius:14px}#appleBar p{font-size:13px;color:#536963;margin-top:3px}#appleBar button{padding:8px 12px}#compare{font-size:13px;color:#874425;text-decoration:none}#compare:hover{text-decoration:underline}
+#appleBar:not([hidden])~.legend #terms small{font:12px/1.6 ui-monospace,monospace;white-space:normal}#appleBar:not([hidden])~.legend #terms button{max-width:100%;text-align:left}
+@media(max-width:700px){nav{column-gap:14px;row-gap:0;flex-wrap:wrap}#apples i{display:none}#appleBar .actions{flex-wrap:wrap}#appleBar{padding:13px}#appleBar:not([hidden])~.legend #terms button{padding:5px 8px}}
+
+#panels.shortSample .lyrics{font-size:clamp(22px,2.25vw,34px);line-height:1.6;letter-spacing:.01em}
+@media(max-width:415px){#panels.shortSample .lyrics{font-size:clamp(18px,5.9vw,23px)}}

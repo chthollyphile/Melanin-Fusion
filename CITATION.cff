@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this technical report when using the models or results."
-title: "Key Phrases Color the Whole Song"
+title: "Coloring Language in Under Four Megabytes"
 type: software
 authors:
   - name: "chthollyphile"
