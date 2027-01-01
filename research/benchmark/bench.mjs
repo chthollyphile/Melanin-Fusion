@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const {kind,texts}=JSON.parse(fs.readFileSync(0,'utf8'));
 const start=performance.now();
 const m=await import(kind==='nano'?'../../models/Malvi-Nano-6/malvi6.mjs':'../../models/Melanin-Fusion-5/foliaTheme.mjs');
-const call=s=>kind==='nano'?m.analyze(s):m.generate({lyrics:s});
+const call=s=>kind==='nano'?m.analyze(s):m.generate({lyrics:s,chroma:0});
 call(texts[0]);
 const cold=performance.now()-start;
 for(const t of texts.slice(0,20))call(t);

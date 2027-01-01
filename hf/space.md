@@ -10,13 +10,21 @@ models:
 app_file: index.html
 license: mit
 pinned: false
-short_description: On-device text themes and contextual word colors
+short_description: Color every word and the whole song on device · 本地逐词与整曲配色
 ---
 # Folia Color Lab · 字里有色
 
 **[Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) / [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)** · [chthollyphile](https://github.com/chthollyphile)
 
 [**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+
+**One word, two colors. One song, many palettes.** Try the **3.96 MB Fusion SDK 1.2.0** and the standalone **2.49 MB Nano module**. Both run on your device. The page includes both packages.
+
+**同词异色，一曲多彩。** 在本机体验 3.96 MB 的 Fusion SDK 1.2.0 和独立的 2.49 MB Nano 模块。页面同时包含两款模型。
+
+**Color all words** shows each occurrence in context. Try **Chroma** at 50% for the new default or 0% for the 1.1 colors. The JSON export saves the theme pair. The full word map is a preview.
+
+勾选「全词着色预览」，观察每个词随上下文变化。彩度 50% 为新版默认，0% 可复现 1.1 配色。导出 JSON 保留明暗主题，全文位置表仅供预览。
 
 选择「同词异色」试试 **绿色苹果和红色苹果**。点击「交换红绿」，观察两处「苹果」如何随修饰词改变颜色。也可以直接编辑原文，关闭「随语境变色」进行对照。
 

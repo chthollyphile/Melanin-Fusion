@@ -16,5 +16,5 @@ Original data and third-party works remain outside the grant. Acknowledgment doe
 
 - [Folia 主仓库](https://github.com/chthollyphile/folia-major) 版本 dee99ca42 贡献色彩数学、色板提取、可读性与输入处理工具。对应源文件保留在源码包内。[清单内的共用组件](licenses/FOLIA-COMPONENTS.md)可选 MIT 或 AGPL-3.0-only。发行版 SDK 和演示采用 MIT，Folia 主应用整体许可不变。
 - Melanin-Fusion-5 基于本地 folia-theme-system 249c7e1 的第五版实验。沿用 Carmi、Xanth 和 Malvi 的部分训练技术和参数，使用联合精调、名称复用校准、单独的二进制载荷。Malvi-Nano-6 采用 croc-nano 3906d65 的 versewide-431。训练期间使用预先计算的 MiniLM 语义特征，运行不下载或启动 MiniLM。
-- 两个模型的定版参数保持不变。Fusion-5 推理代码自 v1.1.0 起可按种子生成主题变体。论文和原实验记录对应默认输出。详见 [许可证范围](LICENSE.md)。演示中用户选择的文件在本地处理。访问外部署名链接会离开本地页面。
+- 两个模型的定版参数保持不变。Fusion-5 推理代码自 v1.1.0 起可按种子生成主题变体。论文和原实验记录使用各自标注的版本与设置。SDK 1.2.0 默认彩度为 0.5，传入 chroma: 0 可复现 1.1 的主题颜色。详见 [许可证范围](LICENSE.md)。演示中用户选择的文件在本地处理。访问外部署名链接会离开本地页面。
 - Chromium、Node、esbuild、Playwright 与系统字体是外部运行或构建工具，未随模型以工具安装包形式再分发。

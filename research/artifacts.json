@@ -7,12 +7,12 @@
         "sha256": "e181f0b76da134c3231dc279eadb2f92848234fcc314d858f3e7f1727db6d096"
       },
       "foliaTheme.mjs": {
-        "bytes": 324598,
-        "sha256": "9eadd2244bbe81ab6ff28d92dc086b974a9158eed62abd3f26ff4186183196ea"
+        "bytes": 338096,
+        "sha256": "bad2b8b7ca596a5a0c2f9c291fbb9562f32cdfddc19c8c1cd85badfed881171c"
       },
       "foliaTheme.d.mts": {
-        "bytes": 1634,
-        "sha256": "5743e0e2770cd9d1efd090cc2c4227a670ace7ecf8a9969268e78286eed19072"
+        "bytes": 3854,
+        "sha256": "3bab66521b0e8ed6d4a1b9a4953f60e38311b08fab0c4403161c4670b3edf5c9"
       },
       "weights.mjs": {
         "bytes": 1423,
@@ -23,7 +23,11 @@
         "sha256": "b0c54b92bb728dee0f77d2951b11e954c4bb4c0b51fcf61dfd9943fd38e5dec6"
       }
     },
-    "runtimeVersion": "1.1.0"
+    "runtimeVersion": "1.2.0",
+    "promotedFrom": {
+      "version": "1.2.0-rc.3",
+      "manifestSha256": "58239cce95dd98654f1943935c93f258deed1140c2e32aa1c27e514519d0f5ad"
+    }
   },
   "Malvi-Nano-6": {
     "archive": "e15e273b275cabf3e012e2a3aedfad406720fdb868b01f8aaf831b92c17afe25",

@@ -28,8 +28,8 @@ const result=await build({entryPoints:[base+'/sdk.mjs'],bundle:true,format:'esm'
  }}]});
 const instrumented=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'));
 const render=instrumented.prepare({lyrics:text}),plain=render({chroma:0}),guided=render({colors:[cover],power,chroma:0});
-assert.deepEqual(plain,deployed.generate({lyrics:text}));
-assert.deepEqual(guided,deployed.generate({lyrics:text,colors:[cover],power}));
+assert.deepEqual(plain,deployed.generate({lyrics:text,chroma:0}));
+assert.deepEqual(guided,deployed.generate({lyrics:text,colors:[cover],power,chroma:0}));
 const first=new Map(instrumented.trace.first),pool=instrumented.trace.pool;
 const rank=malvi.prepare(text).rank();
 const chosen=malvi.prepare(text).keywords({threshold:0,limit:16});
@@ -76,7 +76,7 @@ else assert.equal(mapped,read('paper/occurrences.json'));
 // Change one modifier while keeping the target word, position and punctuation fixed.
 const mood=['Warm','Cold'].map(modifier=>{
     const lyrics=modifier+' rain settles on the quiet sea.';
-    const {theme}=deployed.generate({lyrics});
+    const {theme}=deployed.generate({lyrics,chroma:0});
     const word=malvi.analyze(lyrics,{contextual:true}).occurrences.find(x=>x.word==='rain');
     assert.equal(lyrics.slice(word.start,word.end),'rain');
     return {lyrics,colors:['light','dark'].map(side=>({

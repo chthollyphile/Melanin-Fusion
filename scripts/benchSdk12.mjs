@@ -1,10 +1,11 @@
+import {rebuild} from './rebuild.mjs';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { writeFileSync } from 'node:fs';
 import { lyrics29, importAt, samples } from './checkSdk12.mjs';
 
 // Interleave paired runs. Isolate first lyrics analysis from encoding, theme rendering and background-only calls.
-const root=process.argv[2] ?? 'tmp/folia-sdk12-candidate';
+const root=process.argv[2] ?? 'models';
 const now=()=>performance.now();
 let start=now();
 const m=await importAt(root+'/Melanin-Fusion-5/foliaTheme.mjs');
@@ -17,7 +18,8 @@ const prefs={threshold:0,limit:0,contextual:true,minContrast:3.2,lightBackground
 start=now();
 const index=first.paintLyrics(prefs);
 const coldMap=now()-start;
-const old=await importAt('models/Melanin-Fusion-5/foliaTheme.mjs');
+await rebuild('tmp/compat11',true);
+const old=await importAt('tmp/compat11/foliaTheme.mjs');
 const nano=await importAt('models/Malvi-Nano-6/malvi6.mjs');
 const summarize=v=>{
     const sorted=v.slice().sort((a,b)=>a-b),p=k=>+sorted[Math.ceil(v.length*k)-1].toFixed(4);
@@ -80,5 +82,5 @@ if (globalThis.gc) {
     assert.deepEqual(first.paintLyrics(prefs),index);
 }
 const output=JSON.stringify(results,null,2)+'\n';
-writeFileSync(process.argv[3]??'tmp/sdk12-node.json',output);
+writeFileSync(process.argv[3]??'tmp/sdk120-node.json',output);
 console.log(output);

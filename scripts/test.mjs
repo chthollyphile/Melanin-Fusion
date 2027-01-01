@@ -91,6 +91,29 @@ try{
     assert.deepEqual(await download(),JSON.parse(JSON.stringify(fusion.generate({lyrics}).theme)));
     const asJson=t=>JSON.parse(JSON.stringify(t));
     const render=fusion.prepare({lyrics});
+    await q('full').check();
+    for(const chroma of [.5,0,1]){
+        await q('chroma').fill(String(chroma*100));
+        const theme=render({chroma}).theme;
+        assert.deepEqual(await download(),asJson(theme));
+        const map=render.paintLyrics({chroma,lightBackground:theme.light.backgroundColor,darkBackground:theme.dark.backgroundColor});
+        assert(map.spans.length>0);
+        for(const [side,i] of [['light',0],['dark',1]]){
+            const spans=await p.locator('article').nth(i).locator('[data-start]').evaluateAll(nodes=>nodes.map(s=>[+s.dataset.start,s.textContent,s.style.color]));
+            assert.deepEqual(spans,map.spans.map(s=>[s.start,lyrics.slice(s.start,s.end),'rgb('+map.palette[side][s.paletteIndex].slice(1).match(/../g).map(h=>parseInt(h,16)).join(', ')+')']));
+        }
+    }
+    await q('text').fill('  绿色苹果和红色苹果  ');
+    await p.locator('[data-word="苹果"][data-start="9"]').last().waitFor({timeout:3000});
+    assert.equal(await p.locator('[data-word="苹果"][data-start="9"]').count(),2);
+    for(const width of [360,390,820,1380]){
+        await p.setViewportSize({width,height:900});
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await q('text').fill(lyrics);
+    await q('original').click();
+    assert.equal(await q('chroma').inputValue(),'50');
+    await q('full').uncheck();
     await q('reroll').click();
     const seed=Number(await q('seed').inputValue());
     assert(seed>0);

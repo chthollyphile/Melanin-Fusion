@@ -6,6 +6,10 @@
 
 [复核说明](benchmark/README.md)列出候选范围、数据集版本、任务边界和执行顺序。结果见 [comparisons](results/comparisons) 和 [SDK 1.2 候选版验证](results/fusion5/rendering-rc3.json)。用完整仓库的 `npm run paper` 可以从汇总数据生成报告。论文附带可脱机使用的[上下文着色示例](../demo/context.html)。
 
+## SDK 1.2.0 正式版
+
+正式版五个文件与论文中的 RC3 逐字节一致。新一轮 [Chromium Worker 实测](results/fusion5/sdk-1.2.0.json) 在 Ryzen 7 9700X 上使用 500 首 D4 验证歌，纯文本整曲热推理 p50 / p95 为 2.8 / 4.5 ms。每首编码后另生成 8 版，取每首的单版均值后统计为 0.15 / 0.213 ms。未包含界面与演示页选种。首次全文着色另需 1.4 / 2.9 ms。不同轮次负载有别，不能从跨轮时差推出加速比例。
+
 ## 复核路径
 
 1. artifacts.json 中的 archive 是原始实验归档的 SHA-256，files 是当前发行 SDK 的逐文件指纹。发行包增加了许可、源码与论文，外层压缩包的 SHA-256 会与研究归档不同。

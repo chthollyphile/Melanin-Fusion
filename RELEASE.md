@@ -6,6 +6,12 @@
 
 本地构建脚本只生成发布内容，不自动创建仓库或推送。
 
+## SDK 1.2.0
+
+Run `npm run package:sdk12` once per clean output folder to produce the SDK-only bundle with sample maps, hashes and license files. The Hub model contains the same five SDK files and `sdk.json`. It does not require the CLI or declaration file in browsers.
+
+用 `npm run package:sdk12` 生成含样例、校验值、许可文件的独立 SDK 包。Hub 的模型文件与其一致，版本及摘要见 `sdk.json`。旧版配色接入方式见 [SDK 指南](scripts/sdk12.md)。
+
 ## 发布目录
 
 | 本地目录 | Hub 仓库类型 | 建议名称 |

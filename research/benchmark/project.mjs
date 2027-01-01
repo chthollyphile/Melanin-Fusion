@@ -24,7 +24,7 @@ if(input.word){
     }
     process.stdout.write(JSON.stringify(answer));
 }else{
-    const result={fusion:input.texts.map(lyrics=>generate({lyrics}).theme)};
+    const result={fusion:input.texts.map(lyrics=>generate({lyrics,chroma:0}).theme)};
     for(const [k,v] of Object.entries(input.palettes)){
         result[k]=v.map(row=>{
             const cols=project(row);

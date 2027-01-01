@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { rebuild } from './rebuild.mjs';
 import { checkCalibration } from './checkCalibration.mjs';
 
 // Synthetic, language-mixed benchmark with reproducible UTF-16 length and line boundaries.
@@ -66,7 +67,7 @@ export function verifyMap(text,tokens,out,ref,opts) {
 }
 export async function check(dir) {
     const m=await importAt(dir+'/foliaTheme.mjs');
-    const old=await importAt('models/Melanin-Fusion-5/foliaTheme.mjs');
+    const old=await importAt('tmp/compat11/foliaTheme.mjs');
     const nano=await importAt('models/Malvi-Nano-6/malvi6.mjs');
     const stats={backend:nano.backend(),texts:samples.length,variants:0,tokens:0,spans:0,phrases:0,calibrated:0,supplemented:0};
     assert.equal(lyrics29.length,554);
@@ -162,6 +163,7 @@ export async function check(dir) {
 
 // A clean module graph is required because the kernels choose their backend at first import.
 export async function bothBackends(dir) {
+    await rebuild('tmp/compat11',true);
     const simd=await check(dir);
     const js=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',
         "globalThis.WebAssembly=undefined;const {check}=await import('./scripts/checkSdk12.mjs');console.log(JSON.stringify(await check(process.argv[1])))",dir],

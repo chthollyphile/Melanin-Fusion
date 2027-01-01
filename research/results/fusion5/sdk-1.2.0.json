@@ -1,0 +1,48 @@
+{
+  "version": "1.2.0",
+  "processor": "AMD Ryzen 7 9700X",
+  "chromium": "153.0.8010.12",
+  "node": "v25.9.0",
+  "corpus": "D4 snapshot-17328 validation",
+  "songs": 500,
+  "unit": "ms",
+  "chroma": 0.5,
+  "setup": "Desktop Chromium Worker, 40 warmups per path, 3 interleaved passes per song, text only, seed 42 for seeded. Filtered swatch replay is checked separately. No DOM work or image decoding.",
+  "cached": "Per-song average over eight variant renders (seeds 1 to 8) after one preparation. No UI or history-based selection.",
+  "map": "firstMap times one full map from a prepared song. rerollMap includes rendering seed 13 and refreshing an existing full map, one observation per song.",
+  "timing": {
+    "sdk11": {
+      "p50": 2.9,
+      "p95": 4.6,
+      "p99": 6.3
+    },
+    "sdk12": {
+      "p50": 2.8,
+      "p95": 4.5,
+      "p99": 6.4
+    },
+    "seeded": {
+      "p50": 2.7,
+      "p95": 4.4,
+      "p99": 6.3
+    },
+    "refresh": {
+      "p50": 0.15,
+      "p95": 0.213,
+      "p99": 0.25
+    },
+    "firstMap": {
+      "p50": 1.4,
+      "p95": 2.9,
+      "p99": 4.1
+    },
+    "rerollMap": {
+      "p50": 0.5,
+      "p95": 1.2,
+      "p99": 1.7
+    }
+  },
+  "matchedThemes": 2000,
+  "guidePowerRoundingDifferences": 108,
+  "maxGuidePowerDifference": 4.767020111984266e-15
+}

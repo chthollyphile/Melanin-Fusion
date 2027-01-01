@@ -2,6 +2,12 @@
 
 [Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
 
+**Coloring Language in Under Four Megabytes** · **不到 4 MB，从一个词到整首歌**
+
+Fusion SDK 1.2.0 adds full word color maps and chroma control. Pass `chroma: 0` for 1.1 colors. The standalone Nano module is unchanged. Open Folia Color Lab’s `index.html` offline to compare both models.
+
+Fusion SDK 1.2.0 新增全词着色与彩度控制。设 `chroma: 0` 可复现 1.1 配色。Nano 独立模块不变。
+
 本包由 [chthollyphile](https://github.com/chthollyphile) 维护。以下 ZIP 可分别解压。
 
 - Melanin-Fusion-5.zip 包含完整主题 SDK，保留 weights.bin、weights.mjs、foliaTheme.mjs 三个文件的同级关系。

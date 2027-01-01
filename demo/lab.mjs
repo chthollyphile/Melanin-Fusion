@@ -5,6 +5,7 @@ import * as nano from '../models/Malvi-Nano-6/malvi6.mjs';
 const el=id=>document.getElementById(id), ctx=el('painting').getContext('2d');
 const node=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
 const labels={
+ full:['全词着色预览','Color all words'],chroma:['彩度','Chroma'],first16:['词色索引 · 前 16 处','Word colors · first 16 spans'],
  same:['同词异色','Same word'],apples:['两个「苹果」，两种词色。点「交换红绿」或直接编辑原文。','Two apples, two colors. Swap the modifiers or edit the text.'],
  appleTitle:['绿色苹果和红色苹果','Green apple and red apple'],reversed:['红色苹果和绿色苹果','Red apple and green apple'],appleNote:['图 9 · 关闭「随语境变色」比较两处词色。','Figure 9 · Toggle contextual color to compare the two occurrences.'],
  compare:['并排对照 ↗','Compare side by side ↗'],swap:['交换红绿','Swap red and green'],resetApple:['重置示例','Reset example'],
@@ -15,8 +16,8 @@ const labels={
  start:['原版不受幅度影响，点击「换一版」预览变化。','Shuffle to use this amount. Seed 0 keeps the original.'],
  zero:['调高变化幅度后可换一版。','Increase variation to shuffle.'],
  local:['本地推理 · 离线可用','On-device · Offline ready'],head:['字里有色','Color between the lines'],
- fusion:['从一段文字生成两套主题，用封面主色轻轻调整。','Turn words into two themes. Steer the palette with a cover.'],
- nano:['找出值得强调的词，或为指定词表按语境着色。','Rank phrases in context or color a list of words.'],
+ fusion:['不到 4 MB 的 SDK，在本机为每个词和整首歌配色。','Color every word and the whole song on device with an SDK under 4 MB.'],
+ nano:['2.49 MB，实时提取多语言关键词和短语，按语境着色。','Find multilingual phrases and color them in context, in 2.49 MB.'],
  input:['歌词或正文','Text'],list:['词表 · 每行一个','One term per line'],txt:['导入文本','Open text'],sample:['换个例子','Next example'],
  export:['导出 JSON ↓','Export JSON ↓'],cover:['封面引导','Cover guidance'],off:['关闭引导','Disable'],upload:['更换封面','Choose image'],
  auto:['自动选色','Auto swatch'],power:['引导强度','Strength'],manual:['逐词上色','Word list mode'],phrases:['识别短语','Detect phrases'],
@@ -88,13 +89,14 @@ function markTerms(w,start){
 const recent=[];
 const seedValue=()=>Number(el('seed').value);
 const settings=()=>({
-    seed:seedValue(),diversity:+el('diversity').value/100,
+    seed:seedValue(),chroma:+el('chroma').value/100,diversity:+el('diversity').value/100,
     colors:active?(choice<0?colorList:[colorList[choice]]):[],power:+el('power').value/100
 });
 function resetVariants(){
     recent.length=0;
     el('seed').value='0';
     el('diversity').value='60';
+    el('chroma').value='50';
 }
 function distance(a,b){
     let total=0;
@@ -127,14 +129,17 @@ function shuffle(){
     render();
 }
 function render(){
- const text=el('text').value.trim(),isTheme=mode==='fusion';
+ const isTheme=mode==='fusion',full=isTheme&&el('full').checked;
+ const text=isTheme?el('text').value:el('text').value.trim();
+ el('saturation').textContent=el('chroma').value+'%';
+ el('rank').textContent=t(mode==='apples'?'occurrences':'rank');
  if(mode==='apples')document.querySelector('[data-t=appleTitle]').textContent=t(text===appleLine?'appleTitle':text==='红色苹果和绿色苹果'?'reversed':'occurrences');
  el('panels').classList.toggle('shortSample',mode==='apples'&&text.length<=14);
  el('swapApple').disabled=!/[红绿]/u.test(text);
  el('amount').textContent=el('diversity').value+'%';
  el('reroll').disabled=true;
  el('back').disabled=!recent.length;
- el('original').disabled=el('seed').value==='0'&&el('diversity').value==='60';
+ el('original').disabled=el('seed').value==='0'&&el('diversity').value==='60'&&el('chroma').value==='50';
  el('count').textContent=String(Array.from(text).length);
  el('value').textContent=el('power').value+'%';el('cutnum').textContent=(+el('cut').value/100).toFixed(2);
  el('auto').textContent=choice<0?t('auto'):t('pick')+' '+colorList[choice];
@@ -145,7 +150,7 @@ function render(){
  }));
  el('save').disabled=true;el('panels').replaceChildren();el('terms').replaceChildren();el('total').textContent='';
  el('status').textContent='';data=null;
- if(!text){el('status').textContent=t('empty');return}
+ if(!text.trim()){el('status').textContent=t('empty');return}
  try{
     let spans=[],terms=[],pal;
     if(isTheme){
@@ -158,12 +163,20 @@ function render(){
         data=result.theme;pal=[data.light,data.dark];
         el('status').textContent=result.guide?t('applied')+' '+Math.round(result.guide.power*100)+'%':t('base');
         if(!opts.diversity)el('status').textContent=t('zero');
-        terms=pal[0].wordColors.map(({word,color},i)=>({word,light:color,dark:pal[1].wordColors[i].color}));
-        const ordered=terms.slice().sort((a,b)=>b.word.length-a.word.length);
-        for(let i=0;i<text.length;){
-          const item=ordered.find(o=>text.startsWith(o.word,i));
-          if(!item){i++;continue}
-          spans.push({...item,start:i,end:i+item.word.length});i+=item.word.length;
+        if(full){
+            const map=cache.paintLyrics({chroma:opts.chroma,lightBackground:pal[0].backgroundColor,darkBackground:pal[1].backgroundColor});
+            spans=map.spans.map(({start,end,paletteIndex:i})=>({
+                word:text.slice(start,end),start,end,light:map.palette.light[i],dark:map.palette.dark[i]
+            }));
+            terms=spans.slice(0,16);
+        }else{
+            terms=pal[0].wordColors.map(({word,color},i)=>({word,light:color,dark:pal[1].wordColors[i].color}));
+            const ordered=terms.slice().sort((a,b)=>b.word.length-a.word.length);
+            for(let i=0;i<text.length;){
+              const item=ordered.find(o=>text.startsWith(o.word,i));
+              if(!item){i++;continue}
+              spans.push({...item,start:i,end:i+item.word.length});i+=item.word.length;
+            }
         }
     }else{
         const opts={lightBackground:'#fff8ed',darkBackground:'#122f37',contextual:el('context').checked,separateColors:el('separate').checked};
@@ -184,7 +197,8 @@ function render(){
         const strip=isTheme?[v.backgroundColor,v.primaryColor,v.secondaryColor,v.accentColor]:terms.map(x=>i?x.dark:x.light);
         return card(v.name,i,v.backgroundColor,v.primaryColor,strip.slice(0,16),spans,text);
     }));
-    el('total').textContent=terms.length+' '+t(mode==='apples'?'positions':'words');
+    if(full&&spans.length>terms.length)el('rank').textContent=t('first16');
+    el('total').textContent=(full?spans:terms).length+' '+t(mode==='apples'||full?'positions':'words');
     if(!terms.length)el('terms').textContent=t('none');
     for(const x of terms){
         const b=node('button'),chip=node('i');
@@ -193,10 +207,10 @@ function render(){
             chip.style.background='linear-gradient(90deg,'+x.rawLight+' 50%,'+x.rawDark+' 50%)';
             b.append(node('small','['+x.start+', '+x.end+')  '+x.rawLight.toUpperCase()+' / '+x.rawDark.toUpperCase()));
         }else if(x.score!==undefined)b.append(node('small',x.score.toFixed(2)));
-        b.title=mode==='apples'?x.rawLight+' / '+x.rawDark:x.light+' / '+x.dark;b.onclick=()=>{markTerms(x.word,mode==='apples'?x.start:undefined);el('status').textContent=x.word+' · '+b.title};
+        b.title=mode==='apples'?x.rawLight+' / '+x.rawDark:x.light+' / '+x.dark;b.onclick=()=>{markTerms(x.word,mode==='apples'||full?x.start:undefined);el('status').textContent=x.word+' · '+b.title};
         el('terms').append(b);
     }
-    el('runtime').textContent=isTheme?'THEME  /  05':'WORD  /  06  ·  '+nano.backend().toUpperCase();
+    el('runtime').textContent=isTheme?'FUSION  /  SDK 1.2.0':'WORD  /  06  ·  '+nano.backend().toUpperCase();
     el('save').disabled=false;
  }catch{data=null;el('status').textContent=t('bad')}
 }
@@ -209,7 +223,6 @@ function show(){
  el('appleBar').hidden=!apples;
  el('manualOpt').hidden=el('separateOpt').hidden=apples;
  el('sample').textContent=t(apples?'resetApple':'sample');
- el('rank').textContent=t(apples?'occurrences':'rank');
  el('note').textContent=t(apples?'detail':'note');
  el('hint').textContent=t(mode);el('cover').hidden=mode!=='fusion';el('opts').hidden=mode==='fusion';
  el('selection').hidden=manual||apples;document.querySelector('label[for=text]').textContent=t(manual?'list':'input');
@@ -242,6 +255,8 @@ el('swapApple').onclick=()=>{
 el('manual').onchange=()=>switchMode('nano',el('manual').checked);
 el('clear').onclick=()=>{active=false;render()};el('auto').onclick=()=>{active=true;choice=-1;render()};
 el('reroll').onclick=shuffle;
+el('chroma').oninput=render;
+el('full').onchange=render;
 el('original').onclick=()=>{resetVariants();render()};
 el('back').onclick=()=>{if(recent.length){el('seed').value=String(recent.pop());render()}};
 el('seed').oninput=()=>{recent.length=0;render()};

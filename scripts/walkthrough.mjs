@@ -9,7 +9,7 @@ const extract=(t,k)=>{
     return [t.name,t.backgroundColor,t.primaryColor,t.secondaryColor,t.accentColor,...t.wordColors.map(v=>v.color)];
 };
 const samples=Array.from({length:101},(_,i)=>{
-    const {theme}=render({colors:[trace.cover],power:i/100});
+    const {theme}=render({colors:[trace.cover],power:i/100,chroma:0});
     return [extract(theme.light,'light'),extract(theme.dark,'dark')];
 });
 for(const [i,theme] of ['light','dark'].entries()){

@@ -29,3 +29,10 @@ h2{font:600 clamp(25px,2.65vw,40px)/1.4 Georgia,"STZhongsong","SimSun",serif;let
 
 #panels.shortSample .lyrics{font-size:clamp(22px,2.25vw,34px);line-height:1.6;letter-spacing:.01em}
 @media(max-width:415px){#panels.shortSample .lyrics{font-size:clamp(18px,5.9vw,23px)}}
+
+.paintRow,.allWords{display:flex;align-items:center;gap:8px;color:#475f55;font-size:13px}
+.paintRow{width:100%;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid #294e331c;padding-top:10px}
+.allWords{cursor:pointer}
+#chroma{width:110px}
+#saturation{min-width:4ch;text-align:right;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media(max-width:810px){#chroma{width:auto;min-width:55px;flex:1}}

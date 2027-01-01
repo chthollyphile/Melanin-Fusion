@@ -70,10 +70,18 @@ for repo in sorted((root/'huggingface').iterdir()):
             if (base/('scripts/'+step+'.mjs')).exists():run(['node','scripts/'+step+'.mjs'],base)
         if space or repo.name=='Malvi-Nano-6':
             assert (base/'demo/context.html').read_bytes()==(repo/'context.html').read_bytes()==Path('demo/context.html').read_bytes()
-        assert not list((base/'source/system').rglob('lyrics.mjs'))
+        if repo.name!='Malvi-Nano-6':
+            assert (base/'source/system/experiments/Melanin-Fusion-5/lyrics.mjs').is_file()
+            assert not (base/'source/system/compat11').exists()
         if space:
             assert (base/'demo/index.html').read_bytes()==(repo/'index.html').read_bytes()
         if repo.name=='Melanin-Fusion-5':
+            sdk=json.loads((repo/'sdk.json').read_bytes())
+            assert sdk['version']==json.loads((repo/'results/sdk-1.2.0.json').read_bytes())['version']=='1.2.0'
+            assert len(sdk['files'])==5
+            for name,entry in sdk['files'].items():
+                b=(repo/name).read_bytes()
+                assert entry=={'sha256':check(b),'bytes':len(b)}
             assert (base/'tmp/rebuilt/foliaTheme.mjs').read_bytes()==(repo/'foliaTheme.mjs').read_bytes()
     print('offline card and source',repo.name,'OK')
 assert len(cards)==3

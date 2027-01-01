@@ -1,12 +1,14 @@
-# Fusion 全文着色候选
+# Melanin-Fusion-5 SDK 1.2.0 · 全文着色
 
-在完整模型仓库根目录运行。Node 22 及以上，使用仓库锁定的 esbuild 和 Playwright。所有输入均为仓库示例或合成文本。
+The five released SDK files match 1.2.0-rc.3. See the [migration guide](../README.md#sdk-120--全词着色) for color defaults and the [validation report](../research/results/fusion5/sdk-1.2.0.json) for measured timings.
 
-- `npm run source` 复核已发布的 1.1。构建时以 `source/system/compat11/` 内的快照替换同名模块，其余编码、计算内核和参数共用。
-- `npm run test:sdk12` 在独立临时目录从可读源码构建，检查 JS 与 WASM、旧版主题、独立 Nano 及输入边界。如果已有同版本交接标记，也核对文件摘要。
-- `npm run candidate:sdk12 -- tmp/my-sdk12-build` 写入一个尚不存在的目录，校验成功才写 `READY.json`。省略路径时使用 `tmp/folia-sdk12-candidate`，已有快照会保留。产物包含接口说明、类型、样例、许可与摘要。
-- `node --expose-gc scripts/benchSdk12.mjs` 和 `node scripts/workerSdk12.mjs` 读取交接目录，分别输出 `tmp/sdk12-node.json` 与 `tmp/sdk12-worker.json`。可传其他候选目录作第一个参数。后者在回环地址提供固定的本地模块和二进制，使用独立无头 Chromium，测试结束关闭服务。
-- `npm test` 还会复核原发行物、演示和文档，需要先准备 1.1 的本地构建与 `requirements-dev.txt` 对应的 Python 依赖。
+在完整模型仓库根目录运行。使用 Node 22 及以上版本、仓库锁定的 esbuild 和 Playwright。
+
+- `npm run source` 从源码重建正式版，核对发布字节。
+- `npm run test:sdk12` 同时复核 JS 和 WebAssembly，检查旧版主题、独立 Nano 和输入边界。测试通过 `source/system/compat11/` 重建 1.1 对照并核对其发布摘要。
+- `npm run package:sdk12 -- tmp/my-sdk12-build` 在新目录生成 SDK、类型、样例、许可和摘要。未指定路径时使用 `tmp/folia-sdk-1.2.0`。校验通过后生成 `READY.json`。
+- `node --expose-gc scripts/benchSdk12.mjs` 和 `node scripts/workerSdk12.mjs` 默认读取 models，使用仓库样例与合成文本，可传其他 SDK 根目录作第一个参数。
+- `npm test` 还会复核演示、研究汇总和打包结果，先按 [RELEASE.md](../RELEASE.md) 构建。
 
 ## 接入
 
@@ -16,10 +18,10 @@
 
 `generate`、主题绘制函数、`paintLyrics`、`fillLyrics` 分别接受 `chroma`，取值 0 到 1，默认 0.5。0 复现未增强的生成结果。旧版显示增强仍然生效时请显式传 0，避免重复增强。不要将校准后的 HEX 当作可逆原始参数。Folia 的滑条百分比需除以 100。
 
-已有主题可使用 `prepareLyrics({lyrics}).fillLyrics(theme, {highlight: 1, chroma: 0.5})`，绕过整曲主题和命名头。传入现有明暗主题原色，手动词色和已有词色不做增强或对比度改写。应用可通过每个区间的 `lightSource` 和 `darkSource` 区分来源。比例仅作用于补色。示例、接入边界及返回值见候选包的 README 和 fill.json。
+已有主题可使用 `prepareLyrics({lyrics}).fillLyrics(theme, {highlight: 1, chroma: 0.5})`，绕过整曲主题和命名头。传入现有明暗主题原色，手动词色和已有词色不做增强或对比度改写。应用可通过每个区间的 `lightSource` 和 `darkSource` 区分来源。比例仅作用于补色。示例、接入边界及返回值见SDK 包的 README 和 fill.json。
 
 ## 维护范围
 
 `source/system/experiments/Melanin-Fusion-5/lyrics.mjs` 在内置 Nano 的工作区清空前保留精简特征，按实际调用延迟着色。选词和背景校色分开缓存。完整帧不离开该次 prepare，释放函数引用即可淘汰这一首歌。核心候选继续参与主题编码和名称生成，全文排名不改变核心列表。通过相同输入的 1.1 结果锁定原有语义。
 
-只将通过摘要核对的运行材料用于获准的本地联调。模型材料、SDK、共用组件和研究代码的许可范围见仓库根目录的 [许可说明](../LICENSE.md)、[署名致谢](../NOTICE.md) 与 [官方额外许可](../OFFICIAL-GRANT.md)。
+模型材料、SDK、共用组件和研究代码的许可范围见仓库根目录的 [许可说明](../LICENSE.md)、[署名致谢](../NOTICE.md) 与 [官方额外许可](../OFFICIAL-GRANT.md)。

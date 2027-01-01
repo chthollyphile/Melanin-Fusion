@@ -11,7 +11,7 @@ try {
     const dir=await bundle(work);
     const {simd:native,js}=await bothBackends(dir);
     const m=await importAt(dir+'/foliaTheme.mjs'), nano=await importAt('models/Malvi-Nano-6/malvi6.mjs');
-    const reference=await importAt('models/Melanin-Fusion-5/foliaTheme.mjs');
+    const reference=await importAt('tmp/compat11/foliaTheme.mjs');
     const parts=['天边','海','sky','Sky','RAIN','Café','cafe\u0301','מרחב','يا','学校','take','care','春天','🌈','1️⃣','42','𐐀','温暖'];
     const gaps=['、',' ','  ','\r\n','\n','!','\t','\n\n','\u2028','🎨','。'];
     let state=79, spans=0;

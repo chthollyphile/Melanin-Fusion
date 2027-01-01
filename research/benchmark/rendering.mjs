@@ -1,11 +1,13 @@
 import {inputs} from '../../../folia-theme-system/tools/data.mjs';
 import {sha} from '../../../folia-theme-system/tools/paths.mjs';
 import {readable,getContrastRatio} from '../../../folia-theme-system/experiments/Melanin-Fusion-4/runs/checks.mjs';
-import * as old from '../../models/Melanin-Fusion-5/foliaTheme.mjs';
-import * as model from '../../tmp/folia-sdk12-candidate/Melanin-Fusion-5/foliaTheme.mjs';
+import {rebuild} from '../../scripts/rebuild.mjs';
+import * as model from '../../models/Melanin-Fusion-5/foliaTheme.mjs';
 import * as nano from '../../models/Malvi-Nano-6/malvi6.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+await rebuild('tmp/compat11',true);
+const old=await import('../../tmp/compat11/foliaTheme.mjs');
 const ref=JSON.parse(fs.readFileSync('research/results/fusion5/inputs.json')).audit.validation;
 for(const n of [13250,17328])assert.equal(sha(fs.readFileSync('../folia-theme-model/data/D4/snapshot-'+n+'/validation.jsonl')),ref.sha);
 const data=inputs('validation',true);

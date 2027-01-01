@@ -41,25 +41,8 @@ def sdk(name):
         dat[p]=b
     return dat
 def published_system():
-    # The 1.1 SDK and demo source archives must rebuild from the released modules even
-    # when the development checkout includes an unpromoted full-song implementation.
-    import re
-    prefix='source/system/'
-    paths=['src/cover.mjs','src/palette.mjs','src/generate.mjs']
-    for number,parts in [(2,'post.mjs runs/bank.json runs/table.json'),(3,'heads.mjs'),
-        (4,'guide.mjs heads.mjs summary.mjs runs/char.json runs/song.mjs'),
-        (5,'sdk.mjs tokens.mjs variants.mjs runs/bank.json runs/nano.mjs runs/shared.mjs runs/weights.json')]:
-        paths.extend(f'experiments/Melanin-Fusion-{number}/'+part for part in parts.split())
-    items=material([prefix+p for p in paths])|tree(prefix+'compat11')
-    for path in paths:
-        snapshot=prefix+'compat11/'+Path(path).name
-        if snapshot in items:items[prefix+path]=items[snapshot]
-    name=prefix+'experiments/Melanin-Fusion-5/runs/nano.mjs'
-    code=items[name].split(b'// The full lyrics branch shares')[0]
-    code,count=re.subn(rb'function localPaint\([\s\S]*?\n}\n',lambda _:items[prefix+'compat11/localPaint.mjs'],code)
-    assert count==1
-    items[name]=code.rstrip()+b'\n'
-    return items
+    # Keep the 1.1 compatibility fixture in the development checkout only.
+    return {p:b for p,b in tree('source/system').items() if not p.startswith('source/system/compat11/')}
 def source(kind):
     items=docs|material(['package.json','package-lock.json','source/README.md','scripts/kernels.mjs','source/kernels/simd.c'])
     if kind==M:
@@ -96,6 +79,9 @@ for name,slug in [(F,'fusion5'),(M,'malvi6')]:
     items=docs|paper|{'README.md':raw('hf/'+name+'.md'),'LICENSE':docs['licenses/CC-BY-NC-ND-4.0.txt'],'source.zip':source(name)}
     items.update({Path(k).name:v for k,v in sdk(name).items()})
     items.update({'results/'+Path(k).name:v for k,v in tree('research/results/'+slug).items()})
+    if name==F:
+        manifest={'model':name,'version':artifacts[name]['runtimeVersion'],'files':artifacts[name]['files'],'promotedFrom':artifacts[name]['promotedFrom']}
+        items['sdk.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     if name==M:items['context.html']=raw('demo/context.html')
     push_local(name,items)
 code=source(S)

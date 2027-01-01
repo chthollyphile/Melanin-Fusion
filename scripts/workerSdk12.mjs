@@ -1,3 +1,4 @@
+import {rebuild} from './rebuild.mjs';
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -5,9 +6,10 @@ import assert from 'node:assert/strict';
 import { lyrics29, samples, importAt } from './checkSdk12.mjs';
 
 // Serve only the two exact local SDKs on loopback. Neither lyrics nor outputs cross HTTP.
-const dir=(process.argv[2]??'tmp/folia-sdk12-candidate')+'/Melanin-Fusion-5';
+await rebuild('tmp/compat11',true);
+const dir=(process.argv[2]??'models')+'/Melanin-Fusion-5';
 const files=new Map();
-for (const [key,path] of [['v11','models/Melanin-Fusion-5'],['v12',dir]]) {
+for (const [key,path] of [['v11','tmp/compat11'],['v12',dir]]) {
     for(const file of ['foliaTheme.mjs','weights.mjs','weights.bin']) files.set('/'+key+'/'+file,readFileSync(path+'/'+file));
 }
 async function worker() {
@@ -142,7 +144,7 @@ try {
         out[label]={backend,n,cold,ms,maxImportanceError,deltaP95:ms.candidate.p95/ms.original.p95-1};
         console.log(label,JSON.stringify(out[label]));
     }
-    writeFileSync(process.argv[3]??'tmp/sdk12-worker.json',JSON.stringify(out,null,2)+'\n');
+    writeFileSync(process.argv[3]??'tmp/sdk120-worker.json',JSON.stringify(out,null,2)+'\n');
 } finally {
     await browser.close();
     server.close();
