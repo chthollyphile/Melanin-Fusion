@@ -3,16 +3,16 @@
     "archive": "c6a61d10f7b85c45da749c91cca00f285ec9fd1ed1e8340ba8fccd4aeabeafc6",
     "files": {
       "cli.mjs": {
-        "bytes": 844,
-        "sha256": "1fb32685eb2dcef1c94c1653ee8923be57c6e0b142ff7a543ac6ca7bd11ee18e"
+        "bytes": 1305,
+        "sha256": "e181f0b76da134c3231dc279eadb2f92848234fcc314d858f3e7f1727db6d096"
       },
       "foliaTheme.mjs": {
-        "bytes": 322622,
-        "sha256": "005e1cdf7693ec8a0c3f137d04d5605ac32dadde8210fd74ba25d65ad4ff8880"
+        "bytes": 324598,
+        "sha256": "9eadd2244bbe81ab6ff28d92dc086b974a9158eed62abd3f26ff4186183196ea"
       },
       "foliaTheme.d.mts": {
-        "bytes": 1427,
-        "sha256": "01c4894709959247e5db023fbe56ed7fd562bd413ede705f6cab35f7e9064cdc"
+        "bytes": 1634,
+        "sha256": "5743e0e2770cd9d1efd090cc2c4227a670ace7ecf8a9969268e78286eed19072"
       },
       "weights.mjs": {
         "bytes": 1423,
@@ -22,7 +22,8 @@
         "bytes": 3619499,
         "sha256": "b0c54b92bb728dee0f77d2951b11e954c4bb4c0b51fcf61dfd9943fd38e5dec6"
       }
-    }
+    },
+    "runtimeVersion": "1.1.0"
   },
   "Malvi-Nano-6": {
     "archive": "e15e273b275cabf3e012e2a3aedfad406720fdb868b01f8aaf831b92c17afe25",

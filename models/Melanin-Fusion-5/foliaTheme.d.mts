@@ -23,6 +23,10 @@ export interface Options {
     colors?: readonly string[];
     power?: number;
     calibrated?: boolean;
+    /** Unsigned 32-bit integer. Omit or use 0 for the original prediction. */
+    seed?: number;
+    /** Range [0, 1]. Defaults to 0.6 for nonzero seeds. Zero disables variation. */
+    diversity?: number;
 }
 export interface Result {
     theme: { light: Theme; dark: Theme };

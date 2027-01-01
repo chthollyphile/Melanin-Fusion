@@ -47,7 +47,7 @@ function accelerated(){
  }catch{return null}
 }
 const dot=accelerated();
-export function title({a,h},raw,config){
+export function title({a,h},raw,config,top){
  const values=dot?.(raw);let best=-Infinity,id=0;
  for(let i=0;i<b.length;i++){
   let s=0,hit=0,two=0;
@@ -56,8 +56,19 @@ export function title({a,h},raw,config){
   for(let j=4*i;j<4*i+4;j++)two+=h[pairs[j]];
   const v=b[i]+config.semantic*s*scale[i]+config.literal*(hit+two);
   if(v>best){id=i;best=v}
+  if(top && (top.length<10 || v>top[9].score)){
+    let k=Math.min(9,top.length);
+    while(k>0 && v>top[k-1].score){
+      top[k]=top[k-1];k--;
+    }
+    top[k]={score:v,id:i};
+  }
  }
  values?.fill(0);
+ if(top)for(const entry of top)entry.names=titlePair(entry.id);
+ return top?top[0].names:titlePair(id);
+}
+function titlePair(id){
  let s='';
  for(let j=8*id;j<8*id+8;j++)s+=bank.alphabet[ids[j]];
  return {light:s.slice(0,4),dark:s.slice(4)};

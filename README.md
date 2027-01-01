@@ -10,10 +10,10 @@ Melanin-Fusion-5 从文字生成一对明暗主题。Malvi-Nano-6 负责从文�
 
 | 模型 | 适用场景 | 运行材料 | 浏览器整段热推理中位数 |
 |---|---|---:|---:|
-| [Melanin-Fusion-5](models/Melanin-Fusion-5) | 明暗名称、八色主题、逐词高亮、可选主色引导 | 3,945,815 字节，完整二进制 SDK | 2.8 ms |
+| [Melanin-Fusion-5](models/Melanin-Fusion-5) | 明暗名称、八色主题、逐词高亮、主色引导和可复现变体 | 3,948,459 字节，含 CLI 和类型 | 4.5 ms 默认 / 4.4 ms 带种子 |
 | [Malvi-Nano-6](models/Malvi-Nano-6) | 独立关键词、原文位置、短语排名及语境词色 | 2,494,086 字节，单个 ES 模块 | 1.4 ms |
 
-表中数字来自 Ryzen 7 9700X 的 Chromium 153 Worker，两个模型的任务不同。文件体积不包含随附论文和源码。完整主题的 p95 为 4.8 ms。请在目标设备上测量。
+表中使用 Ryzen 7 9700X 的 Chromium 153 Worker。Fusion-5 为 v1.1.0 在共享机器上的验证集复测，默认和带种子的整曲 p95 分别为 7.6 和 7.5 ms。同轮旧版中位数 4.6 ms，部署延迟受设备和负载影响。Nano-6 沿用论文的独立词级任务测量。[完整口径与验证汇总](research/results/fusion5/variants-v1.1.json)。
 
 ![Folia Color Lab](demo/preview.png)
 
@@ -28,17 +28,26 @@ import {analyze, colorize} from './models/Malvi-Nano-6/malvi6.mjs';
 const lyrics = '风把晚霞送到河岸，灯火映在水里。';
 const paint = prepare({lyrics});
 console.log(paint().theme);
+console.log(paint({seed: 42, diversity: 0.6}).theme);
 console.log(paint({colors: ['#367b93'], power: 0.75}).theme);
 console.log(analyze(lyrics).occurrences);
 console.log(colorize(['暖色的', '海', '与', '冰冷的', '海'], {contextual: true}));
 ```
 
 ```sh
-node models/Melanin-Fusion-5/cli.mjs lyrics.txt "#367b93"
+node models/Melanin-Fusion-5/cli.mjs --seed 42 --diversity 0.6 lyrics.txt "#367b93"
 node models/Malvi-Nano-6/cli.mjs analyze lyrics.txt
 ```
 
 浏览器集成时将 foliaTheme.mjs、weights.mjs 和 weights.bin 一同部署，保持文件名与相对位置。使用同源模块 Worker。weights.bin 包含内部压缩数据，静态服务器按普通二进制文件发送。Malvi-Nano-6 只需 malvi6.mjs。参阅 [Fusion 类型](models/Melanin-Fusion-5/foliaTheme.d.mts) 与 [Malvi 用法](models/Malvi-Nano-6/USAGE.md)。
+
+## 换一版 · SDK v1.1.0
+
+自动生成时沿用原版。点击「换一版」后可调整变化幅度、点「上一版」回退或「还原原版」。页面在本机比较 12 个随机种子，优先选择与当前及最近三版有明显色差、名称较少重复的方案。封面调整保留种子。JSON 仍然只含明暗主题，非零变体的文件名记录种子和幅度百分数。要完整复现，保留相同版本、原文与分词、封面色板和强度，也可直接保存最终 JSON。
+
+- `generate({lyrics, seed, diversity})` 与 `prepare({lyrics})({seed, diversity})` 均可用。种子取 0 至 4294967295 的整数。省略种子、种子为 0 或幅度为 0 时精确复用原版。非零种子的幅度默认为 0.6，范围为 0 至 1。
+- 非零种子和原文共同决定采样。推理层按词的语境得分和颜色选择参考方向，在 OKLab 中比较八个变化方向，协调调整两套主题，再做封面引导与对比度校正。成对名称从原来的前十名中按分数抽取。词序不变。纯音乐可用标题，完全无文字时走内置配色。不同种子可能产生相同名称或近似颜色。
+- [500 首验证歌](research/README.md)中，纯文字跨歌近重复率从 13.40% 降至 3.68%，配色误差从 5.06 升至 5.61。变体用于探索。默认输出保留原模型的判断，未重训或修改权重。复用已编码歌曲后单个变体的批内平均耗时中位数为 0.175 ms，未计页面挑选和渲染。
 
 ## 研究结果
 

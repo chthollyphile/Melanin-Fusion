@@ -4,6 +4,7 @@ import { BUILTIN_NAME_SUFFIX } from 'folia/src/utils/builtinTheme/themeNameTable
 import { sanitizeDualTheme } from 'folia/src/services/themeSanitizer';
 import { getContrastRatio } from 'folia/src/utils/themeColorMath';
 import { coverGuide, coverInput } from './cover.mjs';
+import { variation, songKey } from '../experiments/Melanin-Fusion-5/variants.mjs';
 import {runModel} from '../experiments/Melanin-Fusion-5/sdk.mjs';
 import { floors, roles, sides } from './palette.mjs';
 
@@ -19,8 +20,9 @@ export function readable(theme) {
     });
 }
 
-function builtin(colors) {
-    return generateBuiltinDualTheme({ coverColors: colors, random: () => 0.5 });
+function builtin(colors, variant) {
+    const random = variant ? () => 0.5 + (variant.random() - 0.5) * variant.diversity : () => 0.5;
+    return generateBuiltinDualTheme({ coverColors: colors, random });
 }
 
 function verifyWords(text, words, segmentWords) {
@@ -61,13 +63,13 @@ export function createGenerator({ segmentWords: tokenize, composeTokens, inspect
             tokens = segmentWords(text);
             useLyrics = false;
         }
-        if (!tokens.length || !hasText(text)) return ({ colors = [], power = strength } = {}) => ({
-            theme: builtin(coverInput(colors, power)), source: 'builtin', guide: null, named: false, evidence: 'none',
+        if (!tokens.length || !hasText(text)) return ({ colors = [], power = strength, seed, diversity } = {}) => ({
+            theme: builtin(coverInput(colors, power), variation(seed, diversity)), source: 'builtin', guide: null, named: false, evidence: 'none',
         });
         const source = useLyrics ? 'lyrics' : 'title';
-        const render=runModel(text,tokens,useLyrics);
-        return ({colors=[],power=strength,calibrated=true}={})=>{
-            let {theme,guide}=render(colors,power,calibrated);
+        const render=runModel(text,tokens,useLyrics), key=songKey(text);
+        return ({colors=[],power=strength,calibrated=true,seed,diversity}={})=>{
+            let {theme,guide}=render(colors,power,calibrated,variation(seed,diversity,key));
             if(!readable(theme))({theme,guide}=render([],0,false));
             if(!readable(theme))throw Error('Unsafe palette');
             return {theme:sanitizeDualTheme(theme),source,guide,named:true,evidence:tokens.length<4?'weak':'ok'};

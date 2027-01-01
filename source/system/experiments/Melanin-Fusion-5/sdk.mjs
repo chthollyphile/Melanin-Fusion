@@ -5,6 +5,7 @@ import {describe} from '../Melanin-Fusion-4/summary.mjs';
 import {fitted,unpack,title,evidence,keywordEvidence} from '../Melanin-Fusion-2/post.mjs';
 import {decode,deltas} from '../Melanin-Fusion-3/heads.mjs';
 import {guided} from '../Melanin-Fusion-4/guide.mjs';
+import {sampleName,samplePalette} from './variants.mjs';
 import state from './runs/weights.json' with {type:'json'};
 import {createGenerator} from '../../src/generate.mjs';
 export {extractThemeColorsFromPixels} from 'folia/src/utils/colorExtractor';
@@ -70,12 +71,12 @@ function compute(text,tokens,useLyrics){
  const rawP=vec(p,w.wp,w.bp),rawT=vec(t,tw,w.bt);
  const prediction=fitted(row,rawP,cfg),semantic=new Float32Array(88);
  semantic.set(rawT,24);
- const names=title(keywordEvidence(evidence(text),words,cfg),semantic,{literal:1,semantic:cfg.semantic});
+ const top=[],names=title(keywordEvidence(evidence(text),words,cfg),semantic,{literal:1,semantic:cfg.semantic},top);
  const changes=deltas(row,models);
  const compact=useLyrics?words.map(({score,fused,word,tint,lab},i)=>({
     l:Math.log(score/(1-score)),fused,word,tint,lab:lab.map((v,j)=>v+changes[i][j+1])
  })): [];
- return {prediction,base:row.colors,names,compact,rawP,rawT,z};
+ return {prediction,base:row.colors,names,top,compact,rawP,rawT,z};
 }
 function itemsOf(rows,opts){
  return rows.map(r=>({word:r.word,logit:r.l+opts.rerank*(r.fused-r.l),lab:r.lab.map((v,j)=>v+opts.tone*r.tint[j])}))
@@ -85,12 +86,15 @@ export function inspect(text,tokens,useLyrics=true){
  return scoped(()=>compute(text,tokens,useLyrics));
 }
 export function runModel(text,tokens,useLyrics){
- const {prediction,base,names,compact}=inspect(text,tokens,useLyrics);
+ const {prediction,base,names,top,compact}=inspect(text,tokens,useLyrics);
  const items=itemsOf(compact,cfg);
- return (colors,power,calibrated)=>{
-    const {theme,guide}=guided(calibrated?prediction:base,items,colors,power,cfg.fg,cfg.w);
+ return (colors,power,calibrated,variant)=>{
+    const selected=variant?sampleName(top,variant):names;
+    const source=calibrated?prediction:base;
+    const palette=variant?samplePalette(source,items,variant):source;
+    const {theme,guide}=guided(palette,items,colors,power,cfg.fg,cfg.w);
     for(const side of ['light','dark'])Object.assign(theme[side],{
-        name:names[side],fontStyle:'sans',animationIntensity:'normal',provider:'Melanin-Fusion-5',lyricsIcons:[]
+        name:selected[side],fontStyle:'sans',animationIntensity:'normal',provider:'Melanin-Fusion-5',lyricsIcons:[]
     });
     return {theme,guide};
  };

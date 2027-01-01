@@ -18,6 +18,10 @@ short_description: On-device text themes and contextual word colors
 
 Choose the first tab to generate a named pair of themes from text and optional cover colors. Choose the second to inspect ranked terms and per-occurrence colors. The page bundles both inference engines. Files and typed content are processed locally. The host still serves the page and may log normal requests. The page itself sends no lyrics or images to an inference server.
 
+**Shuffle** compares up to 12 seeds locally and favors palettes and names unlike recent choices. Use **Previous** to go back, or **Original** for the default. Enter a seed and variation amount to replay a result with the same text and cover settings. Exported JSON keeps the original schema. History stays in memory.
+
+「换一版」可在同一段歌词上轮换主题，调节封面强度会保留种子。点「上一版」回退，点「还原原版」恢复默认配色与命名。变体文件名记录种子和变化幅度百分数，保存 JSON 即可保留选中的主题。
+
 第一项生成明暗主题，第二项可自动选词或按行给词表着色。示例为原创。可下载 [源码及许可](source.zip) 与 [实验论文](Folia-Models.pdf)。
 
 The Space license tag describes the [MIT-licensed demo code](licenses/MIT.txt). The model weights, including inline copies, use [CC BY-NC-ND 4.0](licenses/CC-BY-NC-ND-4.0.txt). See the [license map](LICENSE.md) and [official grant](OFFICIAL-GRANT.md). Forks do not inherit commercial model permissions.

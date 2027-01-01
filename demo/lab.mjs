@@ -1,9 +1,14 @@
+import { getOklabDistance } from '../source/folia/src/utils/themeColorMath.ts';
 import * as theme from '../models/Melanin-Fusion-5/foliaTheme.mjs';
 import * as nano from '../models/Malvi-Nano-6/malvi6.mjs';
 // Render all pasted material as text nodes. Neither input nor image pixels leave this document.
 const el=id=>document.getElementById(id), ctx=el('painting').getContext('2d');
 const node=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
 const labels={
+ seed:['种子','Seed'],diversity:['变化幅度','Variation'],reroll:['换一版','Shuffle'],back:['上一版','Previous'],original:['还原原版','Original'],
+ invalid:['种子应为 0 到 4294967295 之间的整数。','Enter an integer from 0 to 4294967295.'],
+ start:['原版不受幅度影响，点击「换一版」预览变化。','Shuffle to use this amount. Seed 0 keeps the original.'],
+ zero:['调高变化幅度后可换一版。','Increase variation to shuffle.'],
  local:['本地推理 · 离线可用','On-device · Offline ready'],head:['字里有色','Color between the lines'],
  fusion:['从一段文字生成两套主题，用封面主色轻轻调整。','Turn words into two themes. Steer the palette with a cover.'],
  nano:['找出值得强调的词，或为指定词表按语境着色。','Rank phrases in context or color a list of words.'],
@@ -71,8 +76,55 @@ function card(title,side,bg,fg,acc,spans,text){
 function markTerms(w){
  for(const s of document.querySelectorAll('[data-word]'))s.toggleAttribute('data-picked',s.dataset.word===w);
 }
+// Keep only recent seed numbers in memory. Re-evaluate them under the current cover
+// settings so a slider move never counts as a new theme.
+const recent=[];
+const seedValue=()=>Number(el('seed').value);
+const settings=()=>({
+    seed:seedValue(),diversity:+el('diversity').value/100,
+    colors:active?(choice<0?colorList:[colorList[choice]]):[],power:+el('power').value/100
+});
+function resetVariants(){
+    recent.length=0;
+    el('seed').value='0';
+    el('diversity').value='60';
+}
+function distance(a,b){
+    let total=0;
+    for(const side of ['light','dark']){
+        for(const key of ['backgroundColor','primaryColor','secondaryColor','accentColor']){
+            total+=getOklabDistance(a[side][key],b[side][key]);
+        }
+    }
+    return total/8;
+}
+function shuffle(){
+    if(!cache||!data||el('reroll').disabled)return;
+    const opts=settings();
+    const prior=[data,...recent.slice(-3).map(seed=>cache({...opts,seed}).theme)];
+    let best=-Infinity,next;
+    const draws=crypto.getRandomValues(new Uint32Array(12));
+    for(const seed of draws){
+        if(!seed||seed===opts.seed||recent.includes(seed))continue;
+        const candidate=cache({...opts,seed}).theme;
+        const gap=Math.min(...prior.map(p=>distance(candidate,p)));
+        const fresh=prior.every(p=>p.light.name!==candidate.light.name&&p.dark.name!==candidate.dark.name);
+        const different=data.light.name!==candidate.light.name||data.dark.name!==candidate.dark.name;
+        const score=gap+(fresh ? 0.012 : 0)+(different ? 0.02 : 0);
+        if(gap>0&&score>best){best=score;next=seed}
+    }
+    if(next===undefined)return;
+    recent.push(opts.seed);
+    if(recent.length>20)recent.shift();
+    el('seed').value=String(next);
+    render();
+}
 function render(){
  const text=el('text').value.trim(),isTheme=mode==='fusion';
+ el('amount').textContent=el('diversity').value+'%';
+ el('reroll').disabled=true;
+ el('back').disabled=!recent.length;
+ el('original').disabled=el('seed').value==='0'&&el('diversity').value==='60';
  el('count').textContent=String(Array.from(text).length);
  el('value').textContent=el('power').value+'%';el('cutnum').textContent=(+el('cut').value/100).toFixed(2);
  el('auto').textContent=choice<0?t('auto'):t('pick')+' '+colorList[choice];
@@ -87,10 +139,15 @@ function render(){
  try{
     let spans=[],terms=[],pal;
     if(isTheme){
-        if(key!==text){cache=theme.prepare({lyrics:text});key=text}
-        const result=cache({colors:active?(choice<0?colorList:[colorList[choice]]):[],power:+el('power').value/100});
+        const valid=/^[0-9]{1,10}$/.test(el('seed').value)&&seedValue()<=0xffffffff;
+        el('seed').setAttribute('aria-invalid',String(!valid));
+        if(!valid){el('status').textContent=t('invalid');return}
+        if(key!==text){cache=theme.prepare({lyrics:text});key=text;recent.length=0;el('back').disabled=true}
+        const opts=settings(),result=cache(opts);
+        el('reroll').disabled=!opts.diversity;
         data=result.theme;pal=[data.light,data.dark];
         el('status').textContent=result.guide?t('applied')+' '+Math.round(result.guide.power*100)+'%':t('base');
+        if(!opts.diversity)el('status').textContent=t('zero');
         terms=pal[0].wordColors.map(({word,color},i)=>({word,light:color,dark:pal[1].wordColors[i].color}));
         const ordered=terms.slice().sort((a,b)=>b.word.length-a.word.length);
         for(let i=0;i<text.length;){
@@ -131,6 +188,7 @@ function show(){
  document.documentElement.lang=lang?'en':'zh-CN';
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  el('lang').textContent=lang?'中文':'EN';
+ el('variants').hidden=mode!=='fusion';
  el('hint').textContent=t(mode);el('cover').hidden=mode==='nano';el('opts').hidden=mode==='fusion';
  el('selection').hidden=manual;document.querySelector('label[for=text]').textContent=t(manual?'list':'input');
  for(const id of ['fusion','nano'])el(id).setAttribute('aria-pressed',String(id===mode));
@@ -147,7 +205,15 @@ el('lang').onclick=()=>{lang=1-lang;show()};
 el('fusion').onclick=()=>switchMode('fusion',false);el('nano').onclick=()=>switchMode('nano',manual);
 el('manual').onchange=()=>switchMode('nano',el('manual').checked);
 el('clear').onclick=()=>{active=false;render()};el('auto').onclick=()=>{active=true;choice=-1;render()};
-el('sample').onclick=()=>{idx=(idx+1)%examples.length;el('text').value=(manual?lists:examples)[idx];render()};
+el('reroll').onclick=shuffle;
+el('original').onclick=()=>{resetVariants();render()};
+el('back').onclick=()=>{if(recent.length){el('seed').value=String(recent.pop());render()}};
+el('seed').oninput=()=>{recent.length=0;render()};
+el('diversity').oninput=()=>{
+    render();
+    if(data&&seedValue()===0&&+el('diversity').value)el('status').textContent=t('start');
+};
+el('sample').onclick=()=>{resetVariants();idx=(idx+1)%examples.length;el('text').value=(manual?lists:examples)[idx];render()};
 el('image').onchange=async e=>{
  const f=e.target.files[0],ticket=++seq;if(!f)return;
  try{
@@ -163,16 +229,17 @@ el('import').onchange=async e=>{
  try{
     let s=await f.text();if(ticket!==importSeq)return;
     if(/\.lrc$/i.test(f.name))s=s.replace(/^\s*(?:\[[^\]\n]*\]\s*)+/gm,'').replace(/<\d+:\d+(?:\.\d+)?>/g,'');
-    el('text').value=s;render();
+    resetVariants();el('text').value=s;render();
  }catch{el('status').textContent=t('bad')}
  e.target.value='';
 };
 el('save').onclick=()=>{
  if(!data)return;
  const a=node('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
- a.href=url;a.download=mode==='fusion'?'Melanin-Fusion-5.json':'Malvi-Nano-6.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const variant=mode==='fusion'&&seedValue()&&+el('diversity').value?'-seed'+seedValue()+'-d'+el('diversity').value:'';
+ a.href=url;a.download=mode==='fusion'?'Melanin-Fusion-5'+variant+'.json':'Malvi-Nano-6.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 let timer;
-el('text').oninput=()=>{el('save').disabled=true;clearTimeout(timer);timer=setTimeout(render,130)};
+el('text').oninput=()=>{el('save').disabled=true;el('reroll').disabled=true;clearTimeout(timer);timer=setTimeout(render,130)};
 for(const id of ['context','separate','phrases','power','cut'])el(id).oninput=render;
 el('text').value=examples[0];artwork();swatches();show();

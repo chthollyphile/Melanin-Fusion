@@ -32,17 +32,30 @@ Download this folder. Keep the three runtime files foliaTheme.mjs, weights.mjs a
 import { prepare } from './foliaTheme.mjs';
 const render = prepare({ lyrics: '云影落入长河，风从远岸来。' });
 const plain = render().theme;
+const alternate = render({ seed: 42, diversity: 0.6 }).theme;
 const guided = render({ colors: ['#347e91', '#e4ac76'], power: 0.75 }).theme;
 console.log(plain.light.name, guided.dark.backgroundColor);
 ```
 
 ```sh
-node cli.mjs lyrics.txt "#347e91"
+node cli.mjs --seed 42 --diversity 0.6 lyrics.txt "#347e91"
 ```
 
 封面可先缩至 50×50，传 RGBA 像素给 extractThemeColorsFromPixels(pixels, 5)。缺图、弱色或力度为零时保留歌词配色。图片解码和取色在主模型外完成。纯音乐可用 title 与 instrumental。API 见 [类型声明](foliaTheme.d.mts)。
 
-## Method and validation
+## Optional variations · SDK v1.1.0
+
+默认主题与 v1.0.0 保持一致。点击演示页的「换一版」或为推理传入非零种子即可探索其他配色和名称。种子为 0 到 4294967295 的整数，变化幅度为 0 到 1，默认 0.6。种子或幅度为 0 时返回原版。保留相同的 SDK、文字、分词、主色、引导强度、种子和幅度可复现选中的方案。
+
+Both `generate({ lyrics, seed, diversity })` and the renderer returned by `prepare` accept the options. The seed is an unsigned 32-bit integer. Omitting it, setting it to zero or setting diversity to zero preserves the original output. Diversity ranges from 0 to 1 and defaults to 0.6. Reuse the renderer to change the cover strength or sample another variant without encoding the song again.
+
+For text inputs the runtime conditions a local sampler on the source and seed. It uses contextual keyword scores and colors to guide eight possible OKLab rotations, adjusts paired palette roles, then applies cover guidance and contrast correction. Names are sampled as intact pairs from the ten highest scoring pairs. Keywords retain their order. With no usable text the built-in generator handles the seed. Names can repeat. No weights changed.
+
+In [development validation](results/variants-v1.1.json), 500 songs under both cover policies gave 1,000 exact default matches to v1.0.0. Seeds 1–8 at diversity 0.6 yielded eight distinct palettes per song and policy. Across songs, mean text-only near duplicates fell from 13.40% to 3.68%, while palette error rose from 5.06 to 5.61 and pairing gain fell from 1.78 to 1.62. The measurements cover fixed seeds. The demo also considers recent choices. These results do not measure human preference.
+
+The five SDK files total 3,948,459 bytes. Runtime files alone total 3,945,520 bytes. A three-pass interleaved Chromium Worker run on the validation set gave median / p95 times of 4.6 / 7.8 ms for v1.0.0, 4.5 / 7.6 ms for the new default, and 4.4 / 7.5 ms for seed 42. A batch of eight renders from a prepared song took a median 0.175 ms per render, excluding UI and candidate selection. Machine load varied. Small differences do not establish a speedup.
+
+## Method and validation · original default
 
 The formal Malvi-Nano-6 ranking pass supplies at most 16 candidates. A trainable 24-dimensional contextual block pools them into 156 features. The palette, paired-name, keyword and tint losses update that block. Initial search and attention remain frozen. Nine settings were evaluated at three seeds on D4 snapshot-17328 with 9,946 training, 500 validation and 500 test songs. Selection used validation only.
 
@@ -56,7 +69,7 @@ The formal Malvi-Nano-6 ranking pass supplies at most 16 candidates. A trainable
 | Keyword F1 | 63.12% | 63.21% | 63.25% |
 | Word and color joint F1 | 37.99% | 37.85% | 37.86% |
 
-Pairing gain versus Fusion-4 increased by 0.0872 (paired 95% interval 0.0519 to 0.1208). Name diversity increased with a reuse penalty. Title accuracy and word-color quality did not improve conclusively. The complete binary SDK payload is 3,945,815 bytes, excluding documentation. Warm Chromium Worker p50/p95 was 2.8/4.8 ms on a Ryzen 7 9700X. Full calls can exceed 4 ms. This repository contains a custom JS runtime. It does not expose a Transformers pipeline.
+Pairing gain versus Fusion-4 increased by 0.0872 (paired 95% interval 0.0519 to 0.1208). Name diversity increased with a reuse penalty. Title accuracy and word-color quality did not improve conclusively. The paper measured v1.0.0 at 3,945,815 bytes with a warm Chromium Worker p50/p95 of 2.8/4.8 ms on a Ryzen 7 9700X. Full calls can exceed 4 ms. This repository contains a custom JS runtime. It does not expose a Transformers pipeline.
 
 ## Limitations · 局限
 

@@ -1,0 +1,293 @@
+{
+  "runtime": "Melanin-Fusion-5 v1.1.0",
+  "weights": "unchanged from v1.0.0",
+  "split": "D4 snapshot-17328 validation",
+  "songs": 500,
+  "withActiveGuide": 328,
+  "conditions": [
+    "text",
+    "cover where available, default power"
+  ],
+  "columns": [
+    "palette error",
+    "within-script pairing gain",
+    "near2 fraction",
+    "title character F1",
+    "keyword F1",
+    "joint F1"
+  ],
+  "diversity": 0.6,
+  "seedOrder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "scores": {
+    "base": [
+      [
+        5.064803,
+        1.780077,
+        0.134,
+        0.349192,
+        0.653305,
+        0.400244
+      ],
+      [
+        5.210609,
+        1.705579,
+        0.068,
+        0.349192,
+        0.653305,
+        0.398416
+      ]
+    ],
+    "avg": [
+      [
+        5.605381,
+        1.620596,
+        0.03675,
+        0.343808,
+        0.653305,
+        0.399726
+      ],
+      [
+        5.702575,
+        1.556236,
+        0.0235,
+        0.343808,
+        0.653305,
+        0.398614
+      ]
+    ],
+    "seeds": [
+      [
+        [
+          5.627595,
+          1.599117,
+          0.036,
+          0.346579,
+          0.653305,
+          0.398416
+        ],
+        [
+          5.721945,
+          1.535848,
+          0.022,
+          0.346579,
+          0.653305,
+          0.39866
+        ]
+      ],
+      [
+        [
+          5.600473,
+          1.633773,
+          0.024,
+          0.351169,
+          0.653305,
+          0.4
+        ],
+        [
+          5.695555,
+          1.571959,
+          0.016,
+          0.351169,
+          0.653305,
+          0.398416
+        ]
+      ],
+      [
+        [
+          5.584102,
+          1.647537,
+          0.02,
+          0.347336,
+          0.653305,
+          0.4
+        ],
+        [
+          5.679933,
+          1.584451,
+          0.026,
+          0.347336,
+          0.653305,
+          0.398782
+        ]
+      ],
+      [
+        [
+          5.597252,
+          1.625192,
+          0.038,
+          0.342346,
+          0.653305,
+          0.400366
+        ],
+        [
+          5.69819,
+          1.558603,
+          0.016,
+          0.342346,
+          0.653305,
+          0.398782
+        ]
+      ],
+      [
+        [
+          5.618889,
+          1.605786,
+          0.044,
+          0.342476,
+          0.653305,
+          0.399025
+        ],
+        [
+          5.71331,
+          1.542722,
+          0.016,
+          0.342476,
+          0.653305,
+          0.397929
+        ]
+      ],
+      [
+        [
+          5.586537,
+          1.647397,
+          0.048,
+          0.342715,
+          0.653305,
+          0.399878
+        ],
+        [
+          5.685039,
+          1.578724,
+          0.04,
+          0.342715,
+          0.653305,
+          0.398538
+        ]
+      ],
+      [
+        [
+          5.638136,
+          1.607455,
+          0.04,
+          0.343945,
+          0.653305,
+          0.399634
+        ],
+        [
+          5.73693,
+          1.542259,
+          0.024,
+          0.343945,
+          0.653305,
+          0.399025
+        ]
+      ],
+      [
+        [
+          5.590065,
+          1.598507,
+          0.044,
+          0.3339,
+          0.653305,
+          0.400487
+        ],
+        [
+          5.689702,
+          1.535325,
+          0.028,
+          0.3339,
+          0.653305,
+          0.398782
+        ]
+      ]
+    ]
+  },
+  "checks": {
+    "defaultMatchedV1": 1000,
+    "replayMatched": 8000,
+    "distinctEightColorPalettesPerCondition": 8,
+    "conditionsWithEightDistinctPalettes": 1000,
+    "titlePairsDifferentFromDefault": 5918,
+    "keywordOrderMatched": 8000,
+    "readable": 8000,
+    "minimumContrastByRole": {
+      "primary": 9.002043582194014,
+      "secondary": 4.50272309977767,
+      "accent": 3.2000376151106216,
+      "keyword": 3.200000237304117
+    }
+  },
+  "performance": {
+    "processor": "AMD Ryzen 7 9700X",
+    "chromium": "153.0.8010.12",
+    "method": "Worker, text only. 40 warmups per path, then 3 interleaved passes over 500 songs. v1 = v1.0.0 default, original = v1.1.0 default, seeded = v1.1.0 seed 42. Refresh is elapsed time divided by 8 for a batch of 8 renders per prepared song, excluding selection and DOM work.",
+    "milliseconds": {
+      "v1": {
+        "p50": 4.6,
+        "p95": 7.8,
+        "p99": 10.6
+      },
+      "original": {
+        "p50": 4.5,
+        "p95": 7.6,
+        "p99": 10.4
+      },
+      "seeded": {
+        "p50": 4.4,
+        "p95": 7.5,
+        "p99": 10.1
+      },
+      "refresh": {
+        "p50": 0.175,
+        "p95": 0.25,
+        "p99": 0.313
+      }
+    },
+    "caveat": "Shared machine under variable load. Single-run differences are not evidence of a speedup.",
+    "otherSequentialMeasurementsMs": {
+      "v1": {
+        "p50": 4.9,
+        "p95": 8,
+        "p99": 11.1
+      },
+      "v11": {
+        "original": {
+          "p50": 5.2,
+          "p95": 8.7,
+          "p99": 11.9
+        },
+        "seeded": {
+          "p50": 5.2,
+          "p95": 8.8,
+          "p99": 12
+        },
+        "refresh": {
+          "p50": 0.238,
+          "p95": 0.413,
+          "p99": 0.625
+        }
+      }
+    }
+  },
+  "parity": {
+    "node": "25.9.0",
+    "browser": "153.0.8010.12",
+    "seeds": [
+      0,
+      42
+    ],
+    "matchedThemes": 2000,
+    "guidePowerRoundingDifferences": 108,
+    "maximumGuidePowerDifference": 4.767020111984266e-15
+  },
+  "scope": "Development validation, not a new held-out test. These are fixed seed runs, not the history-aware demo selection. Raw examples omitted."
+}

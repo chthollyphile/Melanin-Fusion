@@ -38,6 +38,36 @@ for(const id of [F,M]){
     const ref=id===F?fusion.generate({lyrics:samples[0]}).theme:malvi.analyze(samples[0]);
     assert.deepEqual(JSON.parse(proc.stdout),JSON.parse(JSON.stringify(ref)));
 }
+// A prepared renderer must stay deterministic across interleaved calls and cover edits.
+for(const song of [...samples.map(lyrics=>({lyrics})),{title:'Silent tides',instrumental:true},{}]){
+    const render=current.prepare(song),base=render(),palettes=new Set();
+    assert.deepEqual(render({seed:0,diversity:1}),base);
+    assert.deepEqual(render({seed:27,diversity:0}),base);
+    const names=new Set();
+    for(const seed of [1,2,3,42,4294967295]){
+        const r=render({seed}),guided=render({seed,colors:['#116cb7']});
+        assert.deepEqual(r,render({seed,diversity:0.6}));
+        assert.deepEqual(r,current.generate({...song,seed}));
+        assert.deepEqual(r,orig.generate({...song,seed}));
+        assert.deepEqual(render(),base);
+        if(r.source==='builtin')continue;
+        for(const side of ['light','dark']){
+            assert.equal(r.theme[side].name,guided.theme[side].name);
+            assert.deepEqual(r.theme[side].wordColors.map(w=>w.word),base.theme[side].wordColors.map(w=>w.word));
+        }
+        palettes.add([r.theme.light.accentColor,r.theme.dark.accentColor].join());
+        names.add([r.theme.light.name,r.theme.dark.name].join());
+    }
+    if(base.source!=='builtin')assert(palettes.size>=4&&names.size>=2);
+    for(const seed of [-1,1.5,2**32,NaN,Infinity,null,'42'])assert.throws(()=>render({seed}),RangeError);
+    for(const diversity of [-1,2,Infinity,NaN,null,'0.3'])assert.throws(()=>render({diversity}),RangeError);
+}
+const cli=spawnSync(process.execPath,['cli.mjs','--seed','42','-','--diversity','0.75','#116cb7'],
+    {input:samples[0],encoding:'utf8',cwd:base+F});
+assert.equal(cli.status,0,cli.stderr);
+assert.deepEqual(JSON.parse(cli.stdout),JSON.parse(JSON.stringify(current.generate({
+    lyrics:samples[0],seed:42,diversity:.75,colors:['#116cb7']
+}).theme)));
 const browser=await chromium.launch({headless:true});
 let shots=0;
 try{
@@ -59,14 +89,38 @@ try{
     await q('clear').click();
     const lyrics=await q('text').inputValue();
     assert.deepEqual(await download(),JSON.parse(JSON.stringify(fusion.generate({lyrics}).theme)));
+    const asJson=t=>JSON.parse(JSON.stringify(t));
+    const render=fusion.prepare({lyrics});
+    await q('reroll').click();
+    const seed=Number(await q('seed').inputValue());
+    assert(seed>0);
+    const first=await download();
+    assert.deepEqual(first,asJson(render({seed}).theme));
+    await q('reroll').click();
+    assert.notDeepEqual(await download(),first);
+    await q('back').click();
+    assert.deepEqual(await download(),first);
+    await q('seed').fill('4294967296');
+    assert(await q('save').isDisabled());
+    await q('seed').fill('42');
+    await q('diversity').fill('85');
+    assert.deepEqual(await download(),asJson(render({seed:42,diversity:.85}).theme));
+    await q('diversity').fill('0');
+    assert(await q('reroll').isDisabled());
+    assert.deepEqual(await download(),asJson(render().theme));
+    await q('diversity').fill('60');
     await q('swatches').locator('button').first().click();
     assert.equal(await q('swatches').locator('[aria-pressed="true"]').count(),1);
     await q('power').press('Home');assert.equal(await q('value').textContent(),'0%');
+    assert.equal(await q('seed').inputValue(),'42');
+    assert.deepEqual(await download(),asJson(render({seed:42}).theme));
+    await q('original').click();
+    assert.deepEqual(await download(),asJson(render().theme));
     const gray=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=8;c.height=8;const x=c.getContext('2d');x.fillStyle='#999';x.fillRect(0,0,8,8);return c.toDataURL().split(',')[1]});
     await q('power').press('End');
     await q('image').setInputFiles({name:'neutral.png',mimeType:'image/png',buffer:Buffer.from(gray,'base64')});
     await p.getByText('使用文字配色',{exact:true}).waitFor({timeout:4000});
-    await q('nano').click();await q('lang').click();
+    await q('nano').click();assert(await q('variants').isHidden());await q('lang').click();
     const result=await download();
     const expected=malvi.analyze(lyrics,{lightBackground:'#fff8ed',darkBackground:'#122f37',minContrast:4.5});
     assert.deepEqual(result.wordColors,expected.wordColors);
