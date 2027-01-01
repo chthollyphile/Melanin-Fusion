@@ -1298,21 +1298,41 @@ function localPaint(raw, requests, w, keys) {
       if (end + d < raw.length) include(end + d);
     }
   }
-  const neighborhood = Array.from(active.keys());
-  const roles = neighborhood.map((pos) => roleOf(keys[pos]));
-  if (masked && !roles.some((x) => x[0])) return requests.map((t) => t.prior);
-  const encodeCue = (xs) => layer(layer(xs, w, 'cue.token.0', true), w, 'cue.token.2');
-  const build = (x, role) => {
-    const v = vector(72);
-    v.set(x);
-    v.set(role, 64);
-    return v;
+  // Each raw vector identifies a single lexical row. Only the later point head needs occurrence context.
+  const roleByKey = new Map();
+  const role = key => {
+    if (!roleByKey.has(key)) roleByKey.set(key,roleOf(key));
+    return roleByKey.get(key);
   };
-  const values = encodeCue(neighborhood.map((j, i) => (syntax ? raw[j] : build(raw[j], roles[i]))));
-  const features = syntax ? roles : values;
-  const center = syntax
-    ? requests.map((v) => roleOf(v.key))
-    : encodeCue(requests.map((v) => build(model.cueMode === 'blind' ? zeroEmbedding : v.x, roleOf(v.key))));
+  const neighborhood = Array.from(active.keys());
+  const roles = neighborhood.map(pos => role(keys[pos]));
+  if (masked && !roles.some(x=>x[0])) return requests.map(t=>t.prior);
+  const jobs = [], slots = new Map();
+  function token(x, r) {
+    if (slots.has(x)) return slots.get(x);
+    const i=jobs.length;
+    slots.set(x,i);
+    if (syntax) jobs.push(x);
+    else {
+      const v=vector(72);
+      v.set(x);
+      v.set(r,64);
+      jobs.push(v);
+    }
+    return i;
+  }
+  const neighbors=neighborhood.map((j,i)=>token(raw[j],roles[i]));
+  const centers=syntax ? null : requests.map(v=>{
+    if (model.cueMode!=='blind') return token(v.x,role(v.key));
+    const i=jobs.length, x=vector(72);
+    x.set(role(v.key),64);
+    jobs.push(x);
+    return i;
+  });
+  const encoded=layer(layer(jobs,w,'cue.token.0',true),w,'cue.token.2');
+  const values=neighbors.map(i=>encoded[i]);
+  const features=syntax?roles:values;
+  const center=syntax ? requests.map(v=>role(v.key)) : centers.map(i=>encoded[i]);
   const source = slabs(requests.length, 9 * width);
   for (let i = 0; i < requests.length; i++) {
     const { start, end } = requests[i],
@@ -1628,4 +1648,9 @@ export function refineWords(frame){
   const pre=raw.map(v=>Float32Array.from(v));tint(raw,chosen.map(c=>c.row.key),weights());
   return chosen.map(({row},i)=>({word:row.word,score:row.score,lab:raw[i],x:row.x,context:row,untinted:pre[i]}));
  }
- 
+
+// The full lyrics branch shares the in-package word head and contrast solver.
+export { checked, wordsOf, firstPass, enrichFrame, pick, weights, paint, tint, localPaint, rgb, readable };
+
+// A fully masked neighborhood leaves the lexical prior unchanged.
+export const isLocalCue = key => model.cueMode === 'hinted' || !!roleOf(key)[0];

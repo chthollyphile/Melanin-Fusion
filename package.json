@@ -11,7 +11,9 @@
     "paper": "python scripts/paper.py",
     "source": "node scripts/rebuild.mjs && node scripts/malvi.mjs",
     "build": "npm run source && npm run demo && npm run paper && python scripts/package.py",
-    "test": "node scripts/trace.mjs && node scripts/architecture.mjs && node scripts/test.mjs && node scripts/check-guide.mjs && python scripts/audit.py"
+    "test:sdk12": "node scripts/testSdk12.mjs",
+    "candidate:sdk12": "node scripts/handoffSdk12.mjs",
+    "test": "node scripts/testSdk12.mjs && node scripts/trace.mjs && node scripts/architecture.mjs && node scripts/test.mjs && node scripts/check-guide.mjs && python scripts/audit.py"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

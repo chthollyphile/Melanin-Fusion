@@ -7,9 +7,10 @@ const lab=hex=>{
  const {L,a,b}=oklchToOklab(hexToOklch(hex));
  return [100*L,100*a,100*b];
 };
-export function guided(base,items,colors,power,foreground,word){
+function original(palette,items){return assign(themeOf(palette),items)}
+export function guided(base,items,colors,power,foreground,word,render=original){
  const guide=coverGuide(coverInput(colors,power),power);
- if(!guide)return {theme:assign(themeOf(base),items),guide:null};
+ if(!guide)return {theme:render(base,items),guide:null};
  const hints=[lab(guide.light),lab(guide.dark)];
  const p=guide.power;
  const palette=base.map((v,k)=>{
@@ -23,5 +24,5 @@ export function guided(base,items,colors,power,foreground,word){
   const i=Math.floor(j/3),d=j%3;
   return d?z+word*p*(hints[i][d]-base[4*i][d]):z;
  })})):items;
- return {theme:assign(themeOf(palette),adjusted),guide};
+ return {theme:render(palette,adjusted),guide};
 }

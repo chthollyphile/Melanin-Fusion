@@ -27,7 +27,7 @@ const result=await build({entryPoints:[base+'/sdk.mjs'],bundle:true,format:'esm'
     b.onLoad({filter:/sdk[.]mjs$/},()=>({contents:code,resolveDir:resolve(base)}));
  }}]});
 const instrumented=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'));
-const render=instrumented.prepare({lyrics:text}),plain=render(),guided=render({colors:[cover],power});
+const render=instrumented.prepare({lyrics:text}),plain=render({chroma:0}),guided=render({colors:[cover],power,chroma:0});
 assert.deepEqual(plain,deployed.generate({lyrics:text}));
 assert.deepEqual(guided,deployed.generate({lyrics:text,colors:[cover],power}));
 const first=new Map(instrumented.trace.first),pool=instrumented.trace.pool;

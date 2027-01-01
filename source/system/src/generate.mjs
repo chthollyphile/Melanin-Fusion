@@ -5,6 +5,9 @@ import { sanitizeDualTheme } from 'folia/src/services/themeSanitizer';
 import { getContrastRatio } from 'folia/src/utils/themeColorMath';
 import { coverGuide, coverInput } from './cover.mjs';
 import { variation, songKey } from '../experiments/Melanin-Fusion-5/variants.mjs';
+import { attachFiller } from '../experiments/Melanin-Fusion-5/themeLyrics.mjs';
+import { chromaLevel } from '../experiments/Melanin-Fusion-5/chroma.mjs';
+import { alignedTokens, emptyLyrics, analyzeLyrics } from '../experiments/Melanin-Fusion-5/lyrics.mjs';
 import {runModel} from '../experiments/Melanin-Fusion-5/sdk.mjs';
 import { floors, roles, sides } from './palette.mjs';
 
@@ -51,32 +54,52 @@ export function createGenerator({ segmentWords: tokenize, composeTokens, inspect
         // Joined text files can leave an invisible byte-order mark on an ICU word boundary.
         return text.includes('\uFEFF') ? words.map(w => w.trim()).filter(Boolean) : words;
     }
-    function prepare({ lyrics = '', title = '', instrumental = false, words } = {}) {
+    function setup({ lyrics = '', title = '', instrumental = false, words, tokens: positions } = {}, retain = true, lyricsOnly = false) {
         if (typeof lyrics !== 'string' || typeof title !== 'string' || typeof instrumental !== 'boolean')
             throw TypeError('Invalid song input');
         let useLyrics = !instrumental && hasText(lyrics) && !isPureMusicLyricText(lyrics);
         let text = (useLyrics ? lyrics : title).trim();
-        if (words !== undefined) verifyWords(text, words, segmentWords);
+        const offset = useLyrics ? lyrics.length - lyrics.trimStart().length : 0;
+        let aligned;
+        if (positions !== undefined) {
+            if (words !== undefined) throw TypeError('Supply words or tokens, not both');
+            if (!Array.isArray(positions)) throw TypeError('Expected token spans');
+            if (useLyrics) {
+                aligned = alignedTokens(lyrics, positions, offset);
+                words = aligned.map(t=>t.word);
+            }
+        } else if (words !== undefined) verifyWords(text, words, segmentWords);
         let tokens = words ?? segmentWords(text);
         if (!tokens.length && useLyrics) {
             text = title.trim();
             tokens = segmentWords(text);
             useLyrics = false;
         }
-        if (!tokens.length || !hasText(text)) return ({ colors = [], power = strength, seed, diversity } = {}) => ({
-            theme: builtin(coverInput(colors, power), variation(seed, diversity)), source: 'builtin', guide: null, named: false, evidence: 'none',
-        });
+        const attach=reader=>attachFiller(useLyrics?lyrics:'',reader);
+        if (lyricsOnly) return attach(useLyrics && tokens.length ? analyzeLyrics(text,tokens,offset,aligned) : emptyLyrics);
+        if (!tokens.length || !hasText(text)) return Object.assign(({ colors = [], power = strength, seed, diversity, chroma } = {}) => {
+            chromaLevel(chroma);
+            return {theme: builtin(coverInput(colors, power), variation(seed, diversity)), source: 'builtin', guide: null, named: false, evidence: 'none'};
+        }, attach(emptyLyrics));
         const source = useLyrics ? 'lyrics' : 'title';
-        const render=runModel(text,tokens,useLyrics), key=songKey(text);
-        return ({colors=[],power=strength,calibrated=true,seed,diversity}={})=>{
-            let {theme,guide}=render(colors,power,calibrated,variation(seed,diversity,key));
+        const shift = retain && useLyrics ? offset : undefined;
+        const {render, lyrics: map}=runModel(text,tokens,useLyrics,shift,useLyrics ? aligned : undefined), key=songKey(text);
+        const paint = ({colors=[],power=strength,calibrated=true,seed,diversity,chroma}={})=>{
+            let {theme,guide}=render(colors,power,calibrated,variation(seed,diversity,key),chromaLevel(chroma));
             if(!readable(theme))({theme,guide}=render([],0,false));
             if(!readable(theme))throw Error('Unsafe palette');
             return {theme:sanitizeDualTheme(theme),source,guide,named:true,evidence:tokens.length<4?'weak':'ok'};
         };
+        return retain ? Object.assign(paint,attach(map ?? emptyLyrics)) : paint;
     }
-    function generate({ lyrics, title, instrumental, words, ...options } = {}) {
-        return prepare({ lyrics, title, instrumental, words })(options);
+    function prepare(input) {
+        return setup(input);
     }
-    return { generate, prepare, segmentWords };
+    function generate({ lyrics, title, instrumental, words, tokens, ...options } = {}) {
+        return setup({ lyrics, title, instrumental, words, tokens },false)(options);
+    }
+    function prepareLyrics(input) {
+        return setup(input,true,true);
+    }
+    return { generate, prepare, prepareLyrics, segmentWords };
 }

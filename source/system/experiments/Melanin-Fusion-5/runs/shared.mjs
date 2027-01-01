@@ -1,4 +1,4 @@
-import {jointFrame,colorsFor} from './nano.mjs';
+import {jointFrame,colorsFor,firstPass} from './nano.mjs';
 import {composeTokens} from '../../Melanin-Fusion-4/runs/song.mjs';
 import table from '../../Melanin-Fusion-2/runs/table.json' with {type:'json'};
 // Accumulate a second, importance-weighted summary from the same contextual rows.
@@ -35,8 +35,8 @@ function pool(rows,frame){
  }
  return {lex:normalize(sum),focus:normalize(focus)};
 }
-export function encode(text,tokens,leaveOut){
- const frame=jointFrame(text,tokens,leaveOut);
+export function encode(text,tokens,leaveOut,aligned){
+ const frame=aligned?firstPass(aligned,true):jointFrame(text,tokens,leaveOut);
  const paint=composeTokens(frame.tokens.map(t=>t.word),frame.raw,rows=>pool(rows,frame));
  const {hidden,colors}=paint.features(),{pooled,lex,focus,n}=paint.shared();
  const song=new Float32Array(608);

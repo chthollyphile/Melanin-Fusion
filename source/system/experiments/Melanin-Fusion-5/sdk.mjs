@@ -1,4 +1,6 @@
 import {segment,refineWords,scoped} from './runs/nano.mjs';
+import {decodeTheme} from './decode.mjs';
+import {retainLyrics} from './lyrics.mjs';
 import {encode} from './runs/shared.mjs';
 import {contextVector} from './tokens.mjs';
 import {describe} from '../Melanin-Fusion-4/summary.mjs';
@@ -56,8 +58,8 @@ function contextual(words,n){
  }
  return Float32Array.from(z,(v,j)=>clip((v/Math.max(1e-6,mass)-w.mu[j])/w.sd[j],6));
 }
-function compute(text,tokens,useLyrics){
- const row=encode(text,tokens),stats=describe(row),s=row.song;
+function compute(text,tokens,useLyrics,shift,aligned){
+ const row=encode(text,tokens,undefined,aligned),stats=describe(row),s=row.song;
  let beta=g.bias;
  for(let j=0;j<24;j++)beta+=(stats[j]-g.mu[j])/g.sd[j]*g.w[j];
  beta=sigmoid(beta);
@@ -76,7 +78,8 @@ function compute(text,tokens,useLyrics){
  const compact=useLyrics?words.map(({score,fused,word,tint,lab},i)=>({
     l:Math.log(score/(1-score)),fused,word,tint,lab:lab.map((v,j)=>v+changes[i][j+1])
  })): [];
- return {prediction,base:row.colors,names,top,compact,rawP,rawT,z};
+ const lyrics=shift===undefined?undefined:retainLyrics(row.frame,shift);
+ return {prediction,base:row.colors,names,top,compact,rawP,rawT,z,lyrics};
 }
 function itemsOf(rows,opts){
  return rows.map(r=>({word:r.word,logit:r.l+opts.rerank*(r.fused-r.l),lab:r.lab.map((v,j)=>v+opts.tone*r.tint[j])}))
@@ -85,20 +88,21 @@ function itemsOf(rows,opts){
 export function inspect(text,tokens,useLyrics=true){
  return scoped(()=>compute(text,tokens,useLyrics));
 }
-export function runModel(text,tokens,useLyrics){
- const {prediction,base,names,top,compact}=inspect(text,tokens,useLyrics);
+export function runModel(text,tokens,useLyrics,shift,aligned){
+ const {prediction,base,names,top,compact,lyrics}=scoped(()=>compute(text,tokens,useLyrics,shift,aligned));
  const items=itemsOf(compact,cfg);
- return (colors,power,calibrated,variant)=>{
+ const render=(colors,power,calibrated,variant,chroma=0)=>{
     const selected=variant?sampleName(top,variant):names;
     const source=calibrated?prediction:base;
     const palette=variant?samplePalette(source,items,variant):source;
-    const {theme,guide}=guided(palette,items,colors,power,cfg.fg,cfg.w);
+    const {theme,guide}=guided(palette,items,colors,power,cfg.fg,cfg.w,(p,words)=>decodeTheme(p,words,chroma));
     for(const side of ['light','dark'])Object.assign(theme[side],{
         name:selected[side],fontStyle:'sans',animationIntensity:'normal',provider:'Melanin-Fusion-5',lyricsIcons:[]
     });
     return {theme,guide};
  };
+ return {render,lyrics};
 }
 export function tuneWord(row,opts){return guided(row.prediction,itemsOf(row.compact,opts),[],0,0,0).theme}
 export const defaultPower=cfg.power;
-export const {generate,prepare,segmentWords}=createGenerator({segmentWords:s=>segment(s).map(t=>t.word),strength:defaultPower});
+export const {generate,prepare,prepareLyrics,segmentWords}=createGenerator({segmentWords:s=>segment(s).map(t=>t.word),strength:defaultPower});
