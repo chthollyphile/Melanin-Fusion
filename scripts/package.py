@@ -59,7 +59,7 @@ def source(kind):
     cmds=['node scripts/'+n+'.mjs' for n in ['rebuild','malvi','demo','context'] if 'scripts/'+n+'.mjs' in items]
     config['scripts']={'build':' && '.join(cmds),'kernels':'node scripts/kernels.mjs'}
     items['package.json']=(json.dumps(config,indent=2)+'\n').encode()
-    items['README.md']=b'# Corresponding source\n\nSee [source/README.md](source/README.md). Run npm ci and npm run build with Node 22+. See [license scope](LICENSE.md) and [credits](NOTICE.md).\n'
+    items['README.md']=b'# Melanin-Fusion | Inference source\n\nSee [source/README.md](source/README.md). Run npm ci and npm run build with Node 22+. See [license scope](LICENSE.md) and [credits](NOTICE.md).\n'
     items['SHA256SUMS']=checks(items)
     return archive(items)
 def push_local(repo,files):
@@ -90,13 +90,13 @@ push_local(S,docs|paper|{'README.md':raw('hf/space.md'),'index.html':raw('demo/i
 research=docs|paper|tree('research')|tree('paper')|tree('output/figures')|material(['scripts/paper.py','demo/context.html','demo/context.mjs','demo/context.template.html','scripts/context.mjs'])
 research['SHA256SUMS']=checks(research)
 put(out/'Folia-Research.zip',archive(research))
-main=docs|paper|{'README.md':raw('BUNDLE.md')}
+main=docs|paper|{'README.md':raw('BUNDLE.md'),'melanin-fusion.svg':raw('assets/readme/melanin-fusion.svg')}
 for name in [F,M,S,'Folia-Research']:main[name+'.zip']=raw(out/(name+'.zip'))
 main['SHA256SUMS']=checks(main)
-put(out/'Folia-Models.zip',archive(main))
-repo=docs|material(['.gitattributes','.gitignore','README.md','RELEASE.md','BUNDLE.md','requirements-dev.txt','package.json','package-lock.json','output/pdf/Folia-Models.pdf'])
-for folder in ['research','hf','paper','models','demo','scripts','source','output/figures']:
+put(out/'Melanin-Fusion.zip',archive(main))
+repo=docs|material(['.gitattributes','.gitignore','README.md','README.zh-CN.md','RELEASE.md','BUNDLE.md','requirements-dev.txt','package.json','package-lock.json','output/pdf/Folia-Models.pdf'])
+for folder in ['assets/readme','research','hf','paper','models','demo','scripts','source','output/figures']:
     repo.update(tree(folder))
 repo['SHA256SUMS']=checks(repo)
-put(out/'Folia-Models-GitHub.zip',archive(repo))
+put(out/'Melanin-Fusion-GitHub.zip',archive(repo))
 put(out/'SHA256SUMS',checks({p.name:p.read_bytes() for p in sorted(out.glob('*.zip'))}))

@@ -2,10 +2,13 @@ cff-version: 1.2.0
 message: "Please cite this technical report when using the models or results."
 title: "Coloring Language in Under Four Megabytes"
 type: software
+repository-code: "https://github.com/chthollyphile/Melanin-Fusion"
+url: "https://huggingface.co/itamiArika/Melanin-Fusion-5/resolve/main/Folia-Models.pdf"
 authors:
   - name: "chthollyphile"
     website: "https://github.com/chthollyphile"
 keywords:
+  - Melanin-Fusion
   - Melanin-Fusion-5
   - Malvi-Nano-6
   - on-device inference
@@ -16,4 +19,3 @@ license:
   - AGPL-3.0-only
   - CC-BY-NC-ND-4.0
   - CC-BY-NC-SA-4.0
-

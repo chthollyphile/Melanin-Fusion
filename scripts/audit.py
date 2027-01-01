@@ -96,7 +96,7 @@ for case in samples[2:]:
     assert all(item[k].upper() in sample for item in case['local'] for k in ('light','dark'))
 assert pdf.metadata.title=='Coloring Language in Under Four Megabytes'
 assert pdf.metadata.title in ' '.join(pdf.pages[0].extract_text().split())
-for name in ['CITATION.cff','paper/citation.bib','README.md','demo/trace.html','hf/space.md','hf/Malvi-Nano-6.md','hf/Melanin-Fusion-5.md']:
+for name in ['CITATION.cff','paper/citation.bib','README.md','README.zh-CN.md','demo/trace.html','hf/space.md','hf/Malvi-Nano-6.md','hf/Melanin-Fusion-5.md']:
     assert pdf.metadata.title in Path(name).read_text(encoding='utf-8'),name
 assert 'MODEL ARCHITECTURE' in pdf.pages[1].extract_text()
 assert 'WORKED EXAMPLE' in pdf.pages[3].extract_text()

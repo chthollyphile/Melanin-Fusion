@@ -1,4 +1,6 @@
-# Hugging Face 发布交接
+# Melanin-Fusion · 发布与复核
+
+主仓库 [chthollyphile/Melanin-Fusion](https://github.com/chthollyphile/Melanin-Fusion)。GitHub 首页提供 [English](README.md) 与 [简体中文](README.zh-CN.md) 两种版本。使用 `npm run readme:art` 生成项目横幅和语境对照图，色值取自已归档的 Nano 测量结果。
 
 官方 Hub 页面
 

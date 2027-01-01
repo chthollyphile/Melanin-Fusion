@@ -14,9 +14,11 @@ short_description: Color every word and the whole song on device · 本地逐词
 ---
 # Folia Color Lab · 字里有色
 
+**Melanin-Fusion** · Interactive demo / 交互演示
+
 **[Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) / [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)** · [chthollyphile](https://github.com/chthollyphile)
 
-[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Source / 推理源码](source.zip) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
 
 **One word, two colors. One song, many palettes.** Try the **3.96 MB Fusion SDK 1.2.0** and the standalone **2.49 MB Nano module**. Both run on your device. The page includes both packages.
 

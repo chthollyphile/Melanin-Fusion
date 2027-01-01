@@ -7,6 +7,7 @@ language:
 - ko
 tags:
 - folia
+- melanin-fusion
 - on-device
 - javascript
 - webassembly
@@ -16,9 +17,9 @@ tags:
 ---
 # Malvi-Nano-6
 
-**[chthollyphile](https://github.com/chthollyphile) · Folia · Contextual phrase ranking and word color**
+**[chthollyphile](https://github.com/chthollyphile) · Melanin-Fusion · Contextual phrase ranking and word color**
 
-[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Source / 推理源码](source.zip) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
 
 **Same word, different colors.** In “绿色苹果和红色苹果” (green apple and red apple), `contextual: true` turns the first “苹果” olive green (`#8A935C`) and the second red (`#DD413B`). With context off, both are `#D0403E`. These are raw light-mode predictions. [Swap the modifiers live](https://itamiarika-folia-color-lab.static.hf.space/#apples).
 

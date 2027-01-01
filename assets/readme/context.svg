@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="196" viewBox="0 0 1200 196" role="img" aria-label="绿色苹果和红色苹果 · Malvi-Nano-6" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<title>绿色苹果和红色苹果 · Malvi-Nano-6</title>
+<g transform="translate(0 0)">
+<rect width="590" height="196" rx="18" fill="#f3f5f6"/>
+<g fill="#586971" font-size="18" font-weight="600" letter-spacing="1.6"><text x="36" y="42">CONTEXT OFF</text>
+<rect x="507" y="23" rx="12" width="48" height="25" fill="#92a2a8"/><circle cx="520" cy="35.5" r="9" fill="#fff"/></g>
+<text x="295" y="106" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="45" font-weight="600" fill="#253a40">绿色<tspan fill="#D0403E">苹果</tspan>和红色<tspan fill="#D0403E">苹果</tspan></text>
+<g transform="translate(138 145)"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#D0403E"/><text x="23" y="7" fill="#273a40" font-size="22" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">#D0403E</text></g><g transform="translate(346 145)"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#D0403E"/><text x="23" y="7" fill="#273a40" font-size="22" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">#D0403E</text></g></g><g transform="translate(610 0)">
+<rect width="590" height="196" rx="18" fill="#edf6f1"/>
+<g fill="#196651" font-size="18" font-weight="600" letter-spacing="1.6"><text x="36" y="42">CONTEXT ON</text>
+<rect x="507" y="23" rx="12" width="48" height="25" fill="#1a7964"/><circle cx="542" cy="35.5" r="9" fill="#fff"/></g>
+<text x="295" y="106" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="45" font-weight="600" fill="#253a40">绿色<tspan fill="#8A935C">苹果</tspan>和红色<tspan fill="#DD413B">苹果</tspan></text>
+<g transform="translate(138 145)"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#8A935C"/><text x="23" y="7" fill="#273a40" font-size="22" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">#8A935C</text></g><g transform="translate(346 145)"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#DD413B"/><text x="23" y="7" fill="#273a40" font-size="22" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">#DD413B</text></g></g>
+</svg>

@@ -7,6 +7,7 @@ language:
 - ko
 tags:
 - folia
+- melanin-fusion
 - on-device
 - javascript
 - webassembly
@@ -16,9 +17,9 @@ tags:
 ---
 # Melanin-Fusion-5
 
-**[chthollyphile](https://github.com/chthollyphile) · Folia · Joint on-device theme generation**
+**[chthollyphile](https://github.com/chthollyphile) · Melanin-Fusion · Joint on-device theme generation**
 
-[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
+[**Coloring Language in Under Four Megabytes**](Folia-Models.pdf) · [BibTeX](citation.bib) · [Source / 推理源码](source.zip) · [Figure 9 · Live context comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html)
 
 **One encoding, many palettes.** Turn lyrics into two named themes, eight interface colors and contextual colors for every word or phrase. Change the seed, adjust chroma or guide the palette with cover colors, all on device. The **3.96 MB SDK** includes its Malvi-Nano-6 components. No second model download is needed.
 

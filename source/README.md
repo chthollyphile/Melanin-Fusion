@@ -1,4 +1,4 @@
-# Inference source · 推理源码
+# Melanin-Fusion · Inference source · 推理源码
 
 The readable runtime, edits for the shared head and inputs to the minifier are included here. See LICENSE.md and OFFICIAL-GRANT.md at the archive root. The SDKs, demo code and compiled kernels use [MIT](../licenses/MIT.txt). [Listed Folia components](../licenses/FOLIA-COMPONENTS.md) are available under MIT OR AGPL-3.0-only. The SDKs select MIT. The separate Folia application retains AGPLv3. Learned tables and parameters keep the model license even when represented as JSON, JavaScript literals or opaque byte ranges. In particular, do not apply software terms to every embedded tensor or model terms to embedded executable kernels.
 

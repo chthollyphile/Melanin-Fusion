@@ -1,6 +1,6 @@
 # Evaluation protocols
 
-Run the commands below from the root of the full Folia Models checkout. The research archive contains the report, figure data, this evaluation code and an offline example. Replaying model inference requires the corresponding SDK files in the checkout. Training the two Folia models is outside this package.
+Run the commands below from the root of the full Melanin-Fusion checkout. The research archive contains the report, figure data, this evaluation code and an offline example. Replaying model inference requires the corresponding SDK files in the checkout. Training the two Folia models is outside this package.
 
 ## Public checks
 

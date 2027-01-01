@@ -1,4 +1,8 @@
-# Folia Models · 发行材料
+# Melanin-Fusion · 发行材料
+
+![Melanin-Fusion](melanin-fusion.svg)
+
+**One word, two colors. One song, many palettes.** · **同词异色，一曲多彩。**
 
 [Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
 

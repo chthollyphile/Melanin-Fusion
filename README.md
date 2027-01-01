@@ -1,118 +1,157 @@
-# Folia Models
+<p align="center">
+  <img src="assets/readme/melanin-fusion.svg" width="100%" alt="Melanin-Fusion · Coloring Language in Under Four Megabytes">
+</p>
 
-**[chthollyphile](https://github.com/chthollyphile)** · 本地推理 · JavaScript / WebAssembly · [Coloring Language in Under Four Megabytes](output/pdf/Folia-Models.pdf)
+<p align="center">
+  <a href="https://github.com/chthollyphile/Melanin-Fusion/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/SDK-v1.2.0-117865?style=flat-square&amp;logo=github&amp;logoColor=white" alt="SDK v1.2.0"></a>
+  <a href="https://huggingface.co/itamiArika/Melanin-Fusion-5"><img src="https://img.shields.io/badge/Hugging%20Face-Models-ffcd51?style=flat-square&amp;logo=huggingface&amp;logoColor=ffcd51" alt="Hugging Face · Models"></a>
+  <a href="source/README.md"><img src="https://img.shields.io/badge/WebAssembly-SIMD-6354C9?style=flat-square&amp;logo=webassembly&amp;logoColor=white" alt="WebAssembly SIMD"></a>
+  <a href="licenses/MIT.txt"><img src="https://img.shields.io/badge/Code-MIT-2d709c?style=flat-square&amp;logo=opensourceinitiative&amp;logoColor=white" alt="Inference and demo code · MIT"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/Models-CC%20BY--NC--ND%204.0-964964?style=flat-square&amp;logo=creativecommons&amp;logoColor=white" alt="Models · CC BY-NC-ND 4.0"></a>
+</p>
 
-[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [同词异色 · Live comparison](https://itamiarika-folia-color-lab.static.hf.space/context.html) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-[在线体验 Malvi Type](https://malvi.cielaniska.top/) · [离线 Demo](demo/index.html) · [中文交互图解](demo/trace.html) · [模型与代码许可](LICENSE.md) · [官方商业特许](OFFICIAL-GRANT.md) · [实验记录](research/README.md) · [Hugging Face 交接](RELEASE.md)
+<h3 align="center">One word, two colors. One song, many palettes.</h3>
 
-## Coloring Language in Under Four Megabytes
+<p align="center">
+  Two small models for multilingual keywords, contextual word colors and paired light and dark themes.<br>Run locally in a browser or Node.js. Your text stays on your device.
+</p>
 
-**Same word, different colors.** Type “绿色苹果和红色苹果” (green apple and red apple). With context enabled, Malvi-Nano-6 gives the first “苹果” a muted green (`#8A935C`) and the second a red (`#DD413B`). Switch context off and both become `#D0403E`. These are raw predictions for light mode, before display contrast correction.
+<p align="center">
+  <a href="https://huggingface.co/spaces/itamiArika/Folia-Color-Lab"><strong>Live demo ↗</strong></a>
+  &nbsp; · &nbsp; <a href="output/pdf/Folia-Models.pdf">Paper</a>
+  &nbsp; · &nbsp; <a href="https://github.com/chthollyphile/Melanin-Fusion/releases/download/v1.2.0/Melanin-Fusion-5-SDK-1.2.0.zip">Download SDK</a>
+  &nbsp; · &nbsp; <a href="https://malvi.cielaniska.top/">Malvi Type</a>
+  &nbsp; · &nbsp; <a href="research/benchmark/README.md">Benchmarks</a>
+</p>
 
-**One encoding, many palettes.** Melanin-Fusion-5 turns lyrics into two named themes, eight interface colors and a color for each word or phrase. Keep the lyrics, change the seed or steer the palette with cover colors. The **3.96 MB SDK** runs locally and includes the Nano components it uses.
+## See context change a color
 
-**不到 4 MB，从一个词到整首歌。** 输入「绿色苹果和红色苹果」，开启语境着色，Nano 给前一个「苹果」橄榄绿（`#8A935C`），给后一个「苹果」红色（`#DD413B`）。关掉语境着色，两处都是 `#D0403E`。以上是浅色模式下未经显示对比度校正的原始预测。
+In **绿色苹果和红色苹果** (“green apple and red apple”), the noun 苹果 appears twice. Turn context off and both apples get the same red. Turn it on and the first apple picks up the green of its modifier.
 
-**歌词只需编码一次。** Fusion 生成一对有名字的明暗主题、八个界面色和逐词配色。换个种子就能试另一版，也可以用封面主色引导。完整 SDK 为 **3.96 MB**，已经包含所需的 Nano 组件，推理在本机完成。
+<p><a href="https://itamiarika-folia-color-lab.static.hf.space/#apples"><picture><source media="(max-width: 600px)" srcset="assets/readme/context-narrow.svg"><img src="assets/readme/context.svg" width="100%" alt="Malvi-Nano-6 raw light-mode colors. Off, both #D0403E. On, #8A935C and #DD413B."></picture></a></p>
 
-**Multilingual keyword and phrase extraction in 2.49 MB.** The standalone [Malvi-Nano-6](models/Malvi-Nano-6) module ranks words and phrases as you type. Its learned semantic table stores 16 four-bit values per vector, down from 384 FP32 values offline. That is **a 192× reduction in storage per vector** (1,536 to 8 bytes), excluding indices and other weights.
+[**Swap red and green ↗**](https://itamiarika-folia-color-lab.static.hf.space/#apples) · [Compare both modes](https://itamiarika-folia-color-lab.static.hf.space/context.html) · [Raw predictions](research/results/comparisons/apples.json)
 
-**2.49 MB 的多语言选词与短语模型。** 独立版 Malvi-Nano-6 可以随输入实时重排关键词和短语。离线提取的 384 维 FP32 语义向量压成 16 个 4 位数，每条向量从 1,536 字节减至 8 字节。**192 倍**仅指向量本身，不含索引和其他权重。
+The illustration uses the model’s light-mode predictions before display contrast correction. Try editing either modifier in the live demo.
 
-[Try both models](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Swap red and green / 交换红绿](https://itamiarika-folia-color-lab.static.hf.space/#apples) · [Read the paper / 英文论文](output/pdf/Folia-Models.pdf)
+## Choose a model
 
-| Warm operation · 热推理任务 | Median · 中位数 | p95 |
-|---|---:|---:|
-| Nano · short text edit / 短文本编辑 | **0.10 ms** | 0.30 ms |
-| Fusion 1.2 · full song to themes / 原文生成整曲主题 | **2.8 ms** | 4.5 ms |
-| Fusion 1.2 · one more theme / 已编码后每个主题变体 | **0.15 ms** | 0.213 ms |
-| Fusion 1.2 · first full word map / 已编码后首次全词着色 | 1.4 ms | 2.9 ms |
+| Model | Best for | Download size¹ |
+|:--|:--|--:|
+| [**Melanin-Fusion-5**](https://huggingface.co/itamiArika/Melanin-Fusion-5) | Paired light and dark themes, cover guidance and full word colors | **3.96 MB** |
+| [**Malvi-Nano-6**](https://huggingface.co/itamiArika/Malvi-Nano-6) | Multilingual keywords, ranked phrases and colors by occurrence | **2.49 MB** |
 
-Ryzen 7 9700X, Chromium 153 Worker. [Nano](research/results/comparisons/apples.json) includes segmentation, inference and messaging for 2,000 edits of 1–9 Chinese characters. [Fusion](research/results/fusion5/sdk-1.2.0.json) uses 500 D4 validation songs, text only. Each cached sample averages eight renders after one encoding pass. Timings exclude UI work and the demo’s seed selection. Device and load matter.
+¹ Fusion includes the Nano components it needs. The five SDK files total 3,964,177 bytes, including CLI and types. The browser needs three files totaling 3,959,018 bytes. Standalone Nano is a single 2,494,086-byte module. Package sizes exclude documentation and demos.
 
-测试使用 Ryzen 7 9700X 和 Chromium 153 Worker。Nano 统计 2,000 次 1–9 字中文编辑，含分词、推理和线程通信。Fusion 使用 D4 验证集 500 首歌的纯文本。变体耗时先将每首歌连续生成 8 版的时间除以 8，再跨歌统计。计时均不含界面绘制和演示页选种，结果随设备和负载变化。
+<details>
+<summary><strong>Preview Folia Color Lab</strong> · Light and dark themes from the same lyrics</summary>
 
-The [Fusion SDK](models/Melanin-Fusion-5) totals 3,964,177 bytes including the CLI and types. Its three runtime files total 3,959,018 bytes. The standalone Nano module is 2,494,086 bytes. MB uses decimal units. The demo bundles both models. 输入语言和分词会影响结果，语言标签不代表各语种表现相同。Demo 同时加载两款模型，以上体积均按单款计算。
+![Folia Color Lab with cover guidance, palette controls and two theme previews](demo/preview.png)
 
-## SDK 1.2.0 · 全词着色
+Choose **Color all words** to inspect each occurrence. **Shuffle** compares up to 12 seeds locally, favoring colors and names unlike recent results. **Previous** revisits a seed. The exported theme JSON excludes the full occurrence map. For exact replay, keep the same SDK, input, segmentation, cover swatches, strength, seed, diversity and chroma.
 
-The five SDK files match **1.2.0-rc.3** byte for byte. The learned weights are unchanged. `paintLyrics` colors each occurrence in context by default. `rank` exposes the full ranking before overlap resolution. For an existing theme, `prepareLyrics({ lyrics }).fillLyrics(theme, { highlight: 1 })` fills gaps and keeps supplied colors, including manual overrides. Check their contrast separately.
+</details>
 
-正式版的五个文件与 **1.2.0-rc.3** 完全一致，沿用原权重。`paintLyrics` 默认按语境逐次着色，`rank` 返回消解重叠前的完整排名。已有主题可以用 `prepareLyrics` 和 `fillLyrics` 补齐缺色，保留原有及手动词色。已有颜色的对比度需要单独检查。
+## Quick start
 
-**Migration · 迁移** — `chroma` ranges from 0 to 1 and defaults to **0.5**. Pass `chroma: 0` on each call to match 1.1 theme colors. Use the original, untrimmed text for half-open UTF-16 offsets. **新版彩度默认 0.5**，范围 0–1。每次调用传 `chroma: 0` 可复现 1.1 配色。位置为原文中左闭右开的 UTF-16 区间，请保留首尾空格和换行。
+[Download the SDK with examples](https://github.com/chthollyphile/Melanin-Fusion/releases/download/v1.2.0/Melanin-Fusion-5-SDK-1.2.0.zip) or open [the offline demo](demo/index.html) from a local checkout. The examples below use Node.js 22+ with `Intl.Segmenter` and run from the repository root.
 
-![Folia Color Lab](demo/preview.png)
-
-## Run locally · 运行
-
-Open `demo/index.html` offline, or run the examples below with Node 22+ and Intl.Segmenter. Keep `foliaTheme.mjs`, `weights.mjs` and `weights.bin` together. The standalone word model needs only `malvi6.mjs`.
-
-下载到本机后，双击 demo/index.html 即可体验。输入的正文、导入的 TXT / LRC 及封面在本机处理。支持中英文界面和 JSON 导出。直接运行模型可使用支持 Intl.Segmenter 的 Node 22 或更高版本。
+### Melanin-Fusion-5
 
 ```js
-import {prepare} from './models/Melanin-Fusion-5/foliaTheme.mjs';
-import {analyze, colorize} from './models/Malvi-Nano-6/malvi6.mjs';
+import { prepare } from './models/Melanin-Fusion-5/foliaTheme.mjs';
 
-const lyrics = '风把晚霞送到河岸，灯火映在水里。';
-const paint = prepare({lyrics});
-const {theme} = paint();
-console.log(paint.paintLyrics({
+const render = prepare({ lyrics: '风把晚霞送到河岸，灯火映在水里。' });
+const { theme } = render();
+const map = render.paintLyrics({
     lightBackground: theme.light.backgroundColor,
     darkBackground: theme.dark.backgroundColor
-}));
-console.log(paint({seed: 42, diversity: 0.6}).theme);
-console.log(paint({colors: ['#367b93'], power: 0.75}).theme);
-console.log(analyze('绿色苹果和红色苹果', {contextual: true}).occurrences);
-console.log(colorize(['暖色的', '海', '与', '冰冷的', '海'], {contextual: true}));
+});
+
+console.log(theme.light.name, theme.dark.name);
+console.log(map.spans, map.palette);
+console.log(render({ seed: 42, diversity: 0.6 }).theme);
 ```
+
+Encode once to get two named themes and eight interface colors. Call `render` again with a new seed or pass `colors` and `power` to steer the palette with cover swatches. For an existing theme, `prepareLyrics({ lyrics }).fillLyrics(theme)` fills gaps and preserves supplied colors. Check the contrast of manual overrides separately.
+
+> **Upgrading from 1.1** · SDK 1.2.0 defaults to `chroma: 0.5`. Pass `chroma: 0` on each call for 1.1 colors. All five SDK files match RC3 byte for byte.
+
+### Malvi-Nano-6
+
+```js
+import { analyze } from './models/Malvi-Nano-6/malvi6.mjs';
+
+const { occurrences } = analyze('绿色苹果和红色苹果', { contextual: true });
+console.log(occurrences.filter(x => x.word === '苹果').map(x => x.light));
+// ['#8a935c', '#dd413b']
+```
+
+Use `occurrences` for repeated words. The `keywords` list merges them. Offsets are half-open UTF-16 intervals in the original, untrimmed text.
+
+<details>
+<summary>Browser integration, CLI and API reference</summary>
+
+Use a same-origin ES module Worker. Keep `foliaTheme.mjs`, `weights.mjs` and `weights.bin` together and serve the binary unchanged. Standalone Nano only needs `malvi6.mjs`.
 
 ```sh
 node models/Melanin-Fusion-5/cli.mjs --seed 42 --diversity 0.6 lyrics.txt "#367b93"
 node models/Malvi-Nano-6/cli.mjs analyze lyrics.txt
 ```
 
-浏览器集成时将 foliaTheme.mjs、weights.mjs 和 weights.bin 一同部署，保持文件名与相对位置。使用同源模块 Worker。weights.bin 包含内部压缩数据，静态服务器按普通二进制文件发送。Malvi-Nano-6 只需 malvi6.mjs。参阅 [Fusion 类型](models/Melanin-Fusion-5/foliaTheme.d.mts) 与 [Malvi 用法](models/Malvi-Nano-6/USAGE.md)。
+[SDK 1.2.0](scripts/sdk12.md) · [Fusion API](models/Melanin-Fusion-5/foliaTheme.d.mts) · [Nano API](models/Malvi-Nano-6/USAGE.md) · [Build and package](RELEASE.md)
 
-## Shuffle · 换一版
+</details>
 
-Choose **Color all words** for a contextual preview, then vary chroma or switch palettes. **Shuffle** compares up to 12 local seeds. **Previous** revisits a seed. The theme JSON keeps its existing format and omits the full occurrence map. Keep the seed, diversity, chroma, cover settings, text and SDK version for replay.
+## On-device performance
 
-「全词着色预览」按出现位置显示词色，预览位置表不会写入主题 JSON。彩度 50% 为新版默认，0% 对应 1.1 的原色。
+| Warm operation | Median | p95 |
+|:--|--:|--:|
+| Nano · edit a short phrase | **0.10 ms** | 0.30 ms |
+| Nano · analyze a full song | **1.4 ms** | 2.6 ms |
+| Fusion · generate both themes from raw lyrics | **2.8 ms** | 4.5 ms |
+| Fusion · render another theme after encoding | **0.15 ms** | 0.213 ms |
+| Fusion · build the first full word map after encoding | **1.4 ms** | 2.9 ms |
 
-自动生成使用种子 0。点击「换一版」后可调整变化幅度、点「上一版」回退或「还原原版」。页面在本机比较 12 个随机种子，优先选择与当前及最近三版有明显色差、名称较少重复的方案。封面调整保留种子。JSON 仍然只含明暗主题，非零变体的文件名记录种子和幅度百分数。要完整复现，保留相同版本、原文与分词、封面色板、强度和彩度，也可直接保存最终 JSON。
+Measured in a Chromium 153 Worker on a Ryzen 7 9700X. The [short-edit test](research/results/comparisons/apples.json) includes segmentation, inference and messaging over 2,000 updates of 1–9 Chinese characters. The [Fusion 1.2.0 run](research/results/fusion5/sdk-1.2.0.json) uses 500 D4 validation songs without covers. The cached metric averages eight renders per song before computing percentiles. The [Nano full-song run](output/pdf/Folia-Models.pdf) was separate. All timings exclude UI drawing and the demo’s seed selection. Latency varies with device and load.
 
-- `generate({lyrics, seed, diversity})` 与 `prepare({lyrics})({seed, diversity})` 均可用。种子取 0 至 4294967295 的整数。省略种子、种子为 0 或幅度为 0 时精确复用原版。非零种子的幅度默认为 0.6，范围为 0 至 1。
-- 非零种子和原文共同决定采样。推理层按词的语境得分和颜色选择参考方向，在 OKLab 中比较八个变化方向，协调调整两套主题，再做封面引导与对比度校正。成对名称从原来的前十名中按分数抽取。词序不变。纯音乐可用标题，完全无文字时走内置配色。不同种子可能产生相同名称或近似颜色。
-- [SDK 1.1 历史实验](research/results/fusion5/variants-v1.1.json)的 500 首验证歌中，纯文字跨歌近重复率从 13.40% 降至 3.68%，配色误差从 5.06 升至 5.61。变体用于探索。默认输出保留原模型的判断，未重训或修改权重。复用已编码歌曲后单个变体的批内平均耗时中位数为 0.175 ms，未计页面挑选和渲染。
+## Inside the models
 
-## 研究结果
+**Malvi-Nano-6** learns a 16-dimensional projection of a frozen multilingual MiniLM teacher’s 384-dimensional vectors. Packing four bits per value takes each vector from 1,536 to 8 bytes. The **192×** reduction applies only to vector storage, excluding indices and other weights. The teacher stays offline.
 
-新版[英文论文](output/pdf/Folia-Models.pdf)第 7–10 页给出两个模型的训练过程与选模依据，第 11–15 页比较外部方法和多语言迁移。第 14 页的[同词异色实验](demo/context.html)可以离线运行。第 16–17 页保留内部基线与消融，第 18–19 页分别给出整曲推理、复用状态和全文着色的计时。[实验协议与复核方式](research/benchmark/README.md)区分公开测试材料与需要原 D4 环境的实验。
+**Melanin-Fusion-5** pools contextual phrase representations to predict palette roles and paired names. The browser can reuse this representation across theme variants. On the 500-song D4 test split, within-script pairing gain rose from 1.7738 to 1.8610 over Fusion-4. Joint word-and-color F1 edged down from 37.99% to 37.86%. A reuse penalty accounts for most of the increase in distinct names.
 
-在 D4 的 500 首测试歌上，第五版相对于 Fusion-4 原候选，歌词与色板的配对增益从 1.7738 升至 1.8610。每 1,000 个标题中的不同名称从 633 增至 798，主要得益于复用惩罚。词与词色联合 F1 为 37.86%，略低于原候选的 37.99%。独立 Nano 6 相比 Nano 5 的关键词 F1 从 59.03% 升至 63.20%。背景与任务不同，不能跨任务直接比较联合 F1。
+<details>
+<summary><strong>Evidence and limitations</strong> · Language coverage, replay and trade-offs</summary>
 
-[系统架构](output/figures/architecture.svg)与[歌词示例](output/figures/worked-example.svg)分别见论文第 2、4 页。第 5 页展示 [Malvi-Nano-6 的候选重排与双头注意力](output/figures/malvi-nano-6.svg)，第 6 页展示 [Melanin-Fusion-5 的共享层和训练范围](output/figures/melanin-fusion-5.svg)。两页均列出层宽及稠密层参数量。
+- Standalone keyword F1 rose from 59.03% for Nano 5 to 63.20% for Nano 6 on D4. Transfer varies with language, domain and segmentation. Contextual colors respond to words and imagery. They do not measure a person’s emotions.
+- The [1.2 replay](research/results/fusion5/rendering-rc3.json) recovered all 1,000 earlier themes at `chroma: 0`. With full coloring enabled, 139,109 spans covered 148,838 tokens, including 8,082 phrase spans. Coverage says nothing about aesthetic preference.
+- In the [SDK 1.1 variation study](research/results/fusion5/variants-v1.1.json), the near-duplicate rate dropped from 13.40% to 3.68% while palette error rose from 5.06 to 5.61. A zero seed or zero diversity keeps the base prediction. Nonzero seeds default to diversity 0.6.
+- The technical report has not been peer reviewed. The release includes inference source, selected methods, evaluation code and aggregate measurements. The full training pipeline, raw cache records and private themes remain outside this repository.
 
-在完整仓库中运行 `node scripts/trace.mjs` 可重算示例。`node scripts/architecture.mjs` 用定版模型核对两幅注意力热图及各层权重形状，不需要训练数据。
+</details>
 
-英文技术论文、[Typst 源稿](paper/Folia-Models.typ)、[BibTeX](paper/citation.bib) 与 [CITATION.cff](CITATION.cff) 一并提供。报告未经同行评审。公开材料支持推理重建和汇总结果核对，没有开放完整训练流水线与原始数据。
+[System overview](output/figures/architecture.svg) · [Nano architecture](output/figures/malvi-nano-6.svg) · [Fusion architecture](output/figures/melanin-fusion-5.svg) · [Worked example](output/figures/worked-example.svg) · [Interactive walkthrough in Chinese](demo/trace.html)
 
-## 构建与发布
+## Paper and citation
 
-完整仓库可按 [RELEASE.md](RELEASE.md) 构建。release 目录由脚本生成，本地发布材料包括两个 Model 目录、一个 Static Space、独立下载包、研究压缩包和 SHA-256 文件。没有自动上传任务。独立分包按各自 README 使用，不需要再从整仓库构建。
+**[Coloring Language in Under Four Megabytes](output/pdf/Folia-Models.pdf)** · chthollyphile, 2027<br>
+[Typst source](paper/Folia-Models.typ) · [BibTeX](paper/citation.bib) · [CITATION.cff](CITATION.cff) · [Evaluation protocols](research/benchmark/README.md)
 
-## Credits and licenses · 致谢与许可
+## Credits and licensing
 
-We thank [furry-maimai-fork](https://github.com/furry-maimai-fork) for the Folia theme cache dataset and all Folia Cloud Cache users who contributed. Inference and demo code use MIT. Model materials use CC BY-NC-ND 4.0. The additional commercial grant for official [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) releases does not extend automatically to forks. Contact [chthollyphile](https://github.com/chthollyphile) for separate permission.
+Developed for [Folia](https://github.com/chthollyphile/folia-major) by [chthollyphile](https://github.com/chthollyphile). We thank [furry-maimai-fork](https://github.com/furry-maimai-fork) for providing the **Folia theme cache dataset** and all **Folia Cloud Cache users** who contributed.
 
-感谢 [furry-maimai-fork](https://github.com/furry-maimai-fork) 提供 **Folia 主题缓存数据集**，感谢所有为数据集贡献数据的 **Folia Cloud Cache 用户**。详见 [NOTICE.md](NOTICE.md)。
+| Material | License |
+|:--|:--|
+| Weights and learned tables, including embedded copies | [CC BY-NC-ND 4.0](licenses/CC-BY-NC-ND-4.0.txt) |
+| Inference code, kernels and demos | [MIT](licenses/MIT.txt) |
+| [Listed Folia components](licenses/FOLIA-COMPONENTS.md) | MIT or AGPL-3.0-only |
+| Folia application and research method excerpts | [AGPLv3](licenses/AGPL-3.0.txt) |
+| Original paper, figures and documentation | [CC BY-NC-SA 4.0](licenses/CC-BY-NC-SA-4.0.txt) |
 
-模型材料使用 **CC BY-NC-ND 4.0**，推理代码、内核和 Demo 采用 **[MIT](licenses/MIT.txt)**。指定的 [Folia 共用组件](licenses/FOLIA-COMPONENTS.md)可选 MIT 或 AGPL-3.0-only，主应用和研究方法代码节选保留 AGPLv3。[官方模型特许](OFFICIAL-GRANT.md) 适用于 [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) 官方发行。其他 fork 不会自动获得模型的商业使用及商业分发权。模型公共许可不授权公开分享改编模型。论文和原创图文继续使用 CC BY-NC-SA 4.0。如需单独授权，请直接联系 [chthollyphile](https://github.com/chthollyphile)。
-
-## English
-
-Two offline JavaScript models are provided. Use Melanin-Fusion-5 for named light and dark themes, or Malvi-Nano-6 for term selection and word colors. The local demo supports English. The technical paper is in English. No hosted API is required.
-
-Model materials are licensed under CC BY-NC-ND 4.0. The public model license does not authorize sharing adaptations. The SDKs, kernels and demos use MIT. Shared components listed in the license map offer MIT OR AGPL-3.0-only. The main Folia application remains AGPLv3. The original paper and documentation are CC BY-NC-SA 4.0. The additional commercial model grant for official Folia releases does not automatically cover forks. Contact [chthollyphile](https://github.com/chthollyphile) for separate model authorization. We thank [furry-maimai-fork](https://github.com/furry-maimai-fork) for providing the Folia theme cache dataset and all Folia Cloud Cache users who contributed data.
+The [additional commercial model grant](OFFICIAL-GRANT.md) covers official releases of [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major). Forks do not inherit it. Contact [chthollyphile](https://github.com/chthollyphile) for commercial use, commercial distribution or permission to share adapted model materials. [Full terms](LICENSE.md) · [Attribution](NOTICE.md)
