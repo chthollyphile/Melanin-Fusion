@@ -24,6 +24,8 @@ A standalone JavaScript module for keyword extraction, UTF-16 text spans and for
 
 [Try Malvi Type in your browser](https://malvi.cielaniska.top/). It colors all words and detected phrases locally. The demo removes the keyword threshold and term cap used for the benchmark.
 
+[Try both models in Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Companion model · Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5)
+
 ## Run locally
 
 Use a recent Node or browser with Intl.Segmenter. Download malvi6.mjs. The module includes the weights and SIMD kernel, with a JavaScript fallback. See [API details](USAGE.md) and [types](malvi6.d.mts).

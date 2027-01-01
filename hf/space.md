@@ -2,8 +2,11 @@
 title: Folia Color Lab
 emoji: 🎨
 colorFrom: green
-colorTo: orange
+colorTo: yellow
 sdk: static
+models:
+- itamiArika/Melanin-Fusion-5
+- itamiArika/Malvi-Nano-6
 app_file: index.html
 license: mit
 pinned: false
@@ -11,7 +14,7 @@ short_description: On-device text themes and contextual word colors
 ---
 # Folia Color Lab · 字里有色
 
-**Melanin-Fusion-5 / Malvi-Nano-6** · [chthollyphile](https://github.com/chthollyphile)
+**[Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) / [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)** · [chthollyphile](https://github.com/chthollyphile)
 
 Choose the first tab to generate a named pair of themes from text and optional cover colors. Choose the second to inspect ranked terms and per-occurrence colors. The page bundles both inference engines. Files and typed content are processed locally. The host still serves the page and may log normal requests. The page itself sends no lyrics or images to an inference server.
 

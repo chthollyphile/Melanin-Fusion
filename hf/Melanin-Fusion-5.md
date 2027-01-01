@@ -22,6 +22,8 @@ tags:
 
 This JavaScript model maps text to paired light and dark themes with names, palettes and highlighted terms. It shares final contextual phrase states with Malvi-Nano-6. It already includes the components it uses. There is no second model download. Language tags indicate supported input examples, not equal accuracy across languages.
 
+[Try both models in Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Companion model · Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+
 ## Run locally
 
 Download this folder. Keep the three runtime files foliaTheme.mjs, weights.mjs and weights.bin together. Use a recent Node release with Intl.Segmenter. No Python, GPU, API key or hosted inference is required. In a browser, use an ES module Worker and serve weights.bin unchanged from the same directory.

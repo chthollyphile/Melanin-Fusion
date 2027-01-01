@@ -1,5 +1,7 @@
 # Folia Models · 发行材料
 
+[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+
 本包由 [chthollyphile](https://github.com/chthollyphile) 维护。以下 ZIP 可分别解压。
 
 - Melanin-Fusion-5.zip 包含完整主题 SDK，保留 weights.bin、weights.mjs、foliaTheme.mjs 三个文件的同级关系。

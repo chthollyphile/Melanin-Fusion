@@ -2,6 +2,8 @@
 
 **[chthollyphile](https://github.com/chthollyphile)** · 本地推理 · JavaScript / WebAssembly · [Key Phrases Color the Whole Song](output/pdf/Folia-Models.pdf)
 
+[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+
 [在线体验 Malvi Type](https://malvi.cielaniska.top/) · [离线 Demo](demo/index.html) · [中文交互图解](demo/trace.html) · [模型与代码许可](LICENSE.md) · [官方商业特许](OFFICIAL-GRANT.md) · [实验记录](research/README.md) · [Hugging Face 交接](RELEASE.md)
 
 Melanin-Fusion-5 从文字生成一对明暗主题。Malvi-Nano-6 负责从文本中选词、重排短语和为词着色。两个包都可独立运行。Fusion-5 已集成其所用的 Nano 6 组件，生成主题无需再次加载 Malvi 的独立包。

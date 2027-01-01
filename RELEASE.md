@@ -1,6 +1,10 @@
 # Hugging Face 发布交接
 
-本地仓库提供两个独立 Model 和一个 Static Space。无登录、建站、推送、对外上传或自动部署操作。GitHub 的 chthollyphile 是作者与授权联系人，不据此假设 Hugging Face 的用户名或组织。
+官方 Hub 页面
+
+[Folia Color Lab](https://huggingface.co/spaces/itamiArika/Folia-Color-Lab) · [Melanin-Fusion-5](https://huggingface.co/itamiArika/Melanin-Fusion-5) · [Malvi-Nano-6](https://huggingface.co/itamiArika/Malvi-Nano-6)
+
+本地构建脚本只生成发布内容，不自动创建仓库或推送。
 
 ## 发布目录
 
@@ -24,7 +28,7 @@
 
 - 由权利人核实缓存数据与派生词表、量化语义表示、名称候选的发行范围，特别是官方商业发行所需的权利。致谢不能替代授权。保持原始数据和单曲文件不公开。
 - 核对 MIT 版权与许可声明、[共用组件清单](licenses/FOLIA-COMPONENTS.md)和源码下载入口。主应用整体仍为 AGPLv3。模型官方特许独立于代码许可。
-- 在实际选定的 Hugging Face 账号下分别建立两个 Model 和一个 Static Space，可先设为私有。将各目录的内容放在相应仓库根目录。完成后在 hf/space.md 的 YAML 中填写 models 列表，关联两个真实的 namespace/model ID，再执行打包和核对。不要从开发目录直接整树上传。
+- 各目录的文件对应上方相应 Hub 仓库的根目录。更换命名空间时一并更新模型卡链接和 Space 的 models 列表，再执行打包和核对。不要从开发目录直接整树上传。
 - 预览模型卡、英文 PDF、授权说明、源码下载、静态 Space 及手机布局。下载两个 SDK 检查指纹，确认复现示例。确认后再调整可见性并公布固定版本链接。
 
 发布规范见 [Model cards](https://huggingface.co/docs/hub/model-cards)、[Hub licenses](https://huggingface.co/docs/hub/repositories-licenses) 和 [Spaces configuration](https://huggingface.co/docs/hub/spaces-config-reference)。模型与程序分开说明的依据见 [CC 法律文本](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en)、[Creative Commons FAQ](https://creativecommons.org/faq/) 、[MIT](https://opensource.org/license/mit) 和 [AGPLv3](https://spdx.org/licenses/AGPL-3.0-only.html)。

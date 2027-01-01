@@ -60,6 +60,10 @@ def source(kind):
     items['SHA256SUMS']=checks(items)
     return archive(items)
 def push_local(repo,files):
+    # Include the Hub's binary tracking rules before hashing the archive.
+    tracked=sorted(name for name in files if name.endswith(('.bin','.pdf','.zip')))
+    rules=''.join(f'{name} filter=lfs diff=lfs merge=lfs -text\n' for name in tracked)
+    files['.gitattributes']=b'* -text\n*.bin binary\n*.pdf binary\n*.zip binary\n'+rules.encode()
     files['SHA256SUMS']=checks(files)
     target=hub/repo
     for k,b in files.items():put(target/k,b)
@@ -72,7 +76,6 @@ for name,slug in [(F,'fusion5'),(M,'malvi6')]:
     items=docs|paper|{'README.md':raw('hf/'+name+'.md'),'LICENSE':docs['licenses/CC-BY-NC-ND-4.0.txt'],'source.zip':source(name)}
     items.update({Path(k).name:v for k,v in sdk(name).items()})
     items.update({'results/'+Path(k).name:v for k,v in tree('research/results/'+slug).items()})
-    items['.gitattributes']=b'* -text\n*.bin binary\n*.pdf binary\n*.zip binary\n'
     push_local(name,items)
 code=source(S)
 put('demo/source.zip',code)
