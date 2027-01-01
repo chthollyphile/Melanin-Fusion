@@ -3,7 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/chthollyphile/Melanin-Fusion/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/SDK-v1.2.0-117865?style=flat-square&amp;logo=github&amp;logoColor=white" alt="SDK v1.2.0"></a>
+  <a href="https://github.com/chthollyphile/Melanin-Fusion/releases/latest"><img src="https://img.shields.io/github/v/release/chthollyphile/Melanin-Fusion?style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Release&amp;color=117865" alt="最新正式版"></a>
+  <a href="https://github.com/chthollyphile/Melanin-Fusion/stargazers"><img src="https://img.shields.io/github/stars/chthollyphile/Melanin-Fusion?style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Stars&amp;color=d39a26" alt="GitHub 星标数"></a>
+  <a href="https://github.com/chthollyphile/Melanin-Fusion/releases"><img src="https://img.shields.io/github/downloads/chthollyphile/Melanin-Fusion/total?style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=Downloads&amp;color=3178ad" alt="历次 GitHub Release 附件累计下载量"></a>
+  <br>
   <a href="https://huggingface.co/itamiArika/Melanin-Fusion-5"><img src="https://img.shields.io/badge/Hugging%20Face-Models-ffcd51?style=flat-square&amp;logo=huggingface&amp;logoColor=ffcd51" alt="Hugging Face · Models"></a>
   <a href="source/README.md"><img src="https://img.shields.io/badge/WebAssembly-SIMD-6354C9?style=flat-square&amp;logo=webassembly&amp;logoColor=white" alt="WebAssembly SIMD"></a>
   <a href="licenses/MIT.txt"><img src="https://img.shields.io/badge/Code-MIT-2d709c?style=flat-square&amp;logo=opensourceinitiative&amp;logoColor=white" alt="Inference and demo code · MIT"></a>
