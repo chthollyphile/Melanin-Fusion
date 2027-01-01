@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Key Phrases Color the Whole Song · 交互图解</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f5ef;color:#172f39;max-width:1060px;padding:30px 32px;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}header,nav,.line,.row,footer{display:flex;align-items:center;gap:14px;justify-content:space-between}header,footer{color:#4c6663;font-size:14px}header b{color:#174f46;font:700 24px Georgia}h1{font:600 clamp(30px,4vw,46px)/1.22 Georgia;margin:30px 0 10px}p{margin:5px 0 15px}h2{font-size:20px;margin:0 0 6px}h3{font:600 23px Georgia,"SimSun";margin:0 0 9px}nav{justify-content:flex-start;margin:18px 0}button{font:inherit;background:#fffef9;color:#224940;border:1px solid #afc5bb;border-radius:8px;padding:6px 13px;cursor:pointer}button[aria-pressed=true]{color:#fff;background:#175849;border-color:#175849}button:focus-visible,input:focus-visible{outline:3px solid #cf642d;outline-offset:2px}.block{background:#fffefa;padding:24px;border:1px solid #d9e0da;border-radius:16px;margin:14px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.row{display:grid;grid-template-columns:2rem 6.5rem 1fr 4rem 6rem;gap:10px;font-variant-numeric:tabular-nums;min-height:38px}.row span{color:#526566;font-size:14px}.bar{background:#e6eeee;height:13px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:#628caf}.focus b,.em{color:#00695d}.focus i{background:#007369}.overlap i{background:#bb6b36}.overlap b{color:#91421b}.note{background:#e9f3ed;border-radius:8px;padding:10px 15px;margin:12px 0 0;color:#134f43}.small{font-size:14px;color:#566968}#weights button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;margin:6px 0}.calc{padding:14px;color:#1b4f49;background:#ebf2f0;border-radius:12px}#formula{font:600 21px/1.8 Georgia;letter-spacing:.02em}#range{width:65%;accent-color:#116356}.paint{padding:18px;border-radius:12px}.paint p{font:bold 23px/1.5 Georgia;text-wrap:balance}.paint p span{white-space:nowrap}.strip{display:flex;height:20px;border:1px solid #8887;border-radius:5px;overflow:hidden}.strip span{flex:1}.paint small{font:13px monospace}a{color:inherit}footer{margin-top:25px;flex-wrap:wrap}#lead{margin-bottom:24px}.src{font:italic 24px Georgia;color:#1b584c;text-wrap:balance}
+@media(max-width:680px){body{padding:16px;font-size:15px}.pair{grid-template-columns:1fr;gap:10px}.block{padding:15px}.line{flex-wrap:wrap}.row{grid-template-columns:14px 86px 1fr 41px 56px;gap:5px;font-size:14px}.row span{font-size:12px}.paint{padding:14px}.paint p{font-size:21px}nav{gap:8px}#range{width:49%;flex:1;min-width:70px}button{padding:5px 9px}#formula{font-size:17px}header{font-size:12px}}
+</style>
+<header><b>Folia</b><span>论文图解　/　Malvi-Nano-6 × Melanin-Fusion-5</span></header>
+<h1>Key Phrases Color the Whole Song</h1>
+<p id="lead">试读一句原创歌词，看看模型怎样决定保留整个短语还是单个词，再将它们用于配色和命名。下方分数和颜色来自两个定版模型。</p>
+<section class="block"><div class="line"><h2>1　短语和单词，谁会留下？</h2><span class="src" id="lyric" lang="en"></span></div>
+<p class="small">六个单词加上两个短语，共有八个候选。切换两个阶段，观察 Take care 和 care 的名次，再看看 the rain 与 rain 的竞争。</p>
+<nav><button id="before">初次评分</button><button id="after">上下文重排</button></nav>
+<div id="ranks"></div><p id="reason" class="note" role="status"></p></section>
+<section class="block"><h2>2　每个词对整曲摘要有多大影响？</h2>
+<p class="small">Fusion-5 重新算出相关性，再乘上一个可学习的调节系数。点选下方任意词，查看它的权重怎么算出来。</p>
+<div class="pair"><div id="weights"></div><div class="calc"><div id="calcName"></div><div id="formula"></div><div class="small">分母是全部五项乘积之和。计算时保留原始精度，显示时四舍五入。</div></div></div>
+<p class="note">五项都参与 156 维摘要的计算。Even 和 the 没有达到 0.25 的显示阈值，在下方沿用正文色。模型还保留整首歌的信息，加上这份摘要后，配色头收到 328 维输入，命名头收到 764 维输入。词的权重不会直接变成色板中某种颜色的占比。</p></section>
+<section class="block"><h2>3　封面主色从哪里加入？</h2><p class="small">主题已经生成，此时再用蓝色主色 #116CB7 调整颜色。拖动滑块，看背景如何改变，留意两套名称与选中的词是否变化。</p>
+<div class="line"><button id="reset">纯文字</button><input aria-label="引导力度" type="range" id="range" min="0" max="100" value="75"><b id="power">75%</b></div>
+<div id="panels" class="pair" style="margin-top:16px"></div><p class="small">色条依次是背景、正文、次文字、强调色。每个档位都来自同一次歌词编码的实际推理结果。这是教学示例，不计入测试成绩。</p></section>
+<footer><span>示例作者 <a href="https://github.com/chthollyphile">chthollyphile</a> · 图文 CC BY-NC-SA 4.0 · 模型 CC BY-NC-ND 4.0 · 代码 MIT</span><span>系统图与歌词示例见第 2、4 页，两款模型的内部结构见第 5、6 页</span></footer>
+<script>
+const data=/*TRACE*/;
+const el=id=>document.getElementById(id);
+const fmt=v=>v.toFixed(3);
+const share=v=>(v*100).toFixed(1)+'%';
+el('lyric').textContent=data.text;
+const phrase=data.trace.find(r=>r.word==='Take care');
+const single=data.trace.find(r=>r.word==='care');
+function rank(first){
+  el('before').setAttribute('aria-pressed',String(first));el('after').setAttribute('aria-pressed',String(!first));
+  const key=first?'initial':'score';
+  el('ranks').innerHTML=data.trace.slice().sort((a,b)=>b[key]-a[key]).map((r,i)=>'<div class="row '+(r.word===phrase.word?'focus':r.word===single.word?'overlap':'')+'"><span>'+(i+1)+'</span><b>'+r.word+'</b><div class="bar"><i style="width:'+share(r[key])+'"></i></div><b>'+fmt(r[key])+'</b><span>'+(first?'待重排':'alpha' in r?'进入池化':'重叠跳过')+'</span></div>').join('');
+  el('reason').textContent=first
+    ? 'care 的初始分数为 '+fmt(single.initial)+'，高于完整短语 Take care 的 '+fmt(phrase.initial)+'。模型还没有决定保留谁。'
+    : 'Take care 从 '+fmt(phrase.initial)+' 降至 '+fmt(phrase.score)+'，care 从 '+fmt(single.initial)+' 降至 '+fmt(single.score)+'。短语降幅更小，反超后占据两个位置，Take 和 care 随后被跳过。另一组中，rain 先占了一个位置，the rain 因重叠被跳过，the 仍可单独入选。';
+}
+function select(chosen){
+  el('weights').replaceChildren();
+  for(const r of data.trace.filter(t=>'alpha' in t)){
+    const b=document.createElement('button');b.setAttribute('aria-pressed',String(r.word===chosen));
+    b.innerHTML='<b>'+r.word+'</b><span>'+share(r.alpha)+'</span>';b.onclick=()=>select(r.word);el('weights').append(b);
+    if(r.word===chosen){
+      el('calcName').textContent=r.word+'　相关性 × 调节系数';
+      el('formula').innerHTML=r.probability.toFixed(4)+' × '+r.gate.toFixed(4)+' ≈ '+r.weight.toFixed(4)+'<br>'+r.weight.toFixed(4)+' ÷ '+data.total.toFixed(4)+' ≈ '+share(r.alpha);
+    }
+  }
+}
+function paint(){
+ const i=+el('range').value;el('power').textContent=i+'%';
+ el('panels').innerHTML=data.samples[i].map(([name,bg,fg,sub,accent,...colors],k)=>{
+   const words=data.output[k===0?'light':'dark'].words;
+   const highlighted=words.reduce((s,w,j)=>s.replace(w.word,'<span style="color:'+colors[j]+'">'+w.word+'</span>'),data.text);
+   return '<div class="paint" style="background:'+bg+';color:'+fg+'"><h3>'+name+'</h3><small>'+bg.toUpperCase()+'</small><p lang="en">'+highlighted+'</p><div class="strip">'+[bg,fg,sub,accent].map(c=>'<span title="'+c+'" style="background:'+c+'"></span>').join('')+'</div></div>';
+ }).join('');
+}
+el('before').onclick=()=>rank(true);el('after').onclick=()=>rank(false);el('reset').onclick=()=>{el('range').value=0;paint()};el('range').oninput=paint;
+rank(false);select(phrase.word);paint();
+</script></html>

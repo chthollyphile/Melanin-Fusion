@@ -1,0 +1,131 @@
+{
+  "sha256": "2d3667f608d3d490564124f5a9b5d69dbd39bb9f0a99f654be2ce941cf9117c0",
+  "tests": {
+    "clean_validation": {
+      "nano5": {
+        "pairs": 1024,
+        "strict": 0.8837890625,
+        "direction": 0.9404296875,
+        "by_type": {
+          "modifier": 0.90234375,
+          "order": 0.8515625,
+          "repeat": 0.8984375,
+          "scene": 0.8828125
+        }
+      },
+      "nano6": {
+        "pairs": 1024,
+        "strict": 0.9755859375,
+        "direction": 1.0,
+        "by_type": {
+          "modifier": 0.9609375,
+          "order": 0.953125,
+          "repeat": 0.98828125,
+          "scene": 1.0
+        }
+      }
+    },
+    "padded_validation": {
+      "nano5": {
+        "pairs": 1280,
+        "strict": 0.203125,
+        "direction": 0.415625,
+        "by_type": {
+          "padded": 0.5859375,
+          "lead": 0.23828125,
+          "follow": 0.03125,
+          "unseen": 0.15625,
+          "unseen_follow": 0.00390625
+        }
+      },
+      "nano6": {
+        "pairs": 1280,
+        "strict": 0.90703125,
+        "direction": 0.91953125,
+        "by_type": {
+          "padded": 1.0,
+          "lead": 0.99609375,
+          "follow": 0.734375,
+          "unseen": 0.9921875,
+          "unseen_follow": 0.8125
+        }
+      }
+    },
+    "clean_test": {
+      "nano5": {
+        "pairs": 2048,
+        "strict": 0.88232421875,
+        "direction": 0.935546875,
+        "by_type": {
+          "modifier": 0.9140625,
+          "order": 0.87109375,
+          "repeat": 0.904296875,
+          "scene": 0.83984375
+        }
+      },
+      "nano6": {
+        "pairs": 2048,
+        "strict": 0.99267578125,
+        "direction": 0.9990234375,
+        "by_type": {
+          "modifier": 0.9921875,
+          "order": 0.984375,
+          "repeat": 0.994140625,
+          "scene": 1.0
+        }
+      },
+      "malvi4": {
+        "pairs": 2048,
+        "strict": 0.98291015625,
+        "direction": 0.99169921875,
+        "by_type": {
+          "modifier": 0.99609375,
+          "order": 0.970703125,
+          "repeat": 0.986328125,
+          "scene": 0.978515625
+        }
+      }
+    },
+    "legacy_challenge": {
+      "nano5": {
+        "pairs": 480,
+        "strict": 0.9895833333333334,
+        "direction": 1.0,
+        "by_type": {
+          "forward_known": 1.0,
+          "forward_new": 0.9833333333333333,
+          "reverse_known": 0.9833333333333333,
+          "reverse_new": 0.9916666666666667
+        }
+      },
+      "nano6": {
+        "pairs": 480,
+        "strict": 1.0,
+        "direction": 1.0,
+        "by_type": {
+          "forward_known": 1.0,
+          "forward_new": 1.0,
+          "reverse_known": 1.0,
+          "reverse_new": 1.0
+        }
+      },
+      "malvi4": {
+        "pairs": 480,
+        "strict": 0.8020833333333334,
+        "direction": 0.8645833333333334,
+        "by_type": {
+          "forward_known": 0.6833333333333333,
+          "forward_new": 0.6833333333333333,
+          "reverse_known": 0.9083333333333333,
+          "reverse_new": 0.9333333333333333
+        }
+      }
+    }
+  },
+  "cpu": {
+    "proposal": 0.0,
+    "local": 0.0,
+    "rank": 0.0
+  },
+  "torch": "2.11.0+cpu"
+}

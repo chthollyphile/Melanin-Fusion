@@ -1,0 +1,159 @@
+{
+  "text": "Even the rain whispers, “Take care.”",
+  "cover": "#116cb7",
+  "power": 0.75,
+  "effective": 0.75,
+  "tokens": [
+    {
+      "word": "Even",
+      "start": 0,
+      "end": 4
+    },
+    {
+      "word": "the",
+      "start": 5,
+      "end": 8
+    },
+    {
+      "word": "rain",
+      "start": 9,
+      "end": 13
+    },
+    {
+      "word": "whispers",
+      "start": 14,
+      "end": 22
+    },
+    {
+      "word": "Take",
+      "start": 25,
+      "end": 29
+    },
+    {
+      "word": "care",
+      "start": 30,
+      "end": 34
+    }
+  ],
+  "trace": [
+    {
+      "word": "rain",
+      "initial": 0.77228652,
+      "score": 0.84619576,
+      "probability": 0.90864491,
+      "gate": 1.44023612,
+      "weight": 1.30866323,
+      "alpha": 0.51874389
+    },
+    {
+      "word": "whispers",
+      "initial": 0.83895509,
+      "score": 0.81289741,
+      "probability": 0.84629199,
+      "gate": 1.01570002,
+      "weight": 0.85957879,
+      "alpha": 0.34073032
+    },
+    {
+      "word": "Take care",
+      "initial": 0.36546457,
+      "score": 0.25522689,
+      "probability": 0.30627629,
+      "gate": 0.98866193,
+      "weight": 0.30280371,
+      "alpha": 0.12002903
+    },
+    {
+      "word": "care",
+      "initial": 0.40148513,
+      "score": 0.24109143
+    },
+    {
+      "word": "Take",
+      "initial": 0.26665062,
+      "score": 0.10998525
+    },
+    {
+      "word": "the rain",
+      "initial": 0.11065578,
+      "score": 0.05955153
+    },
+    {
+      "word": "Even",
+      "initial": 0.09805274,
+      "score": 0.03855663,
+      "probability": 0.05787722,
+      "gate": 0.83531595,
+      "weight": 0.04834576,
+      "alpha": 0.01916388
+    },
+    {
+      "word": "the",
+      "initial": 0.01450996,
+      "score": 0.00317152,
+      "probability": 0.00401877,
+      "gate": 0.8367058,
+      "weight": 0.00336253,
+      "alpha": 0.00133288
+    }
+  ],
+  "total": 2.52275402,
+  "output": {
+    "light": {
+      "plain": [
+        "#d9eefd",
+        "#003c47",
+        "#266f7c",
+        "#008ead"
+      ],
+      "guided": [
+        "#e4f2ff",
+        "#003c47",
+        "#297683",
+        "#0092b1"
+      ],
+      "words": [
+        {
+          "word": "rain",
+          "color": "#6486a1"
+        },
+        {
+          "word": "whispers",
+          "color": "#818099"
+        },
+        {
+          "word": "Take care",
+          "color": "#7d7080"
+        }
+      ]
+    },
+    "dark": {
+      "plain": [
+        "#061e20",
+        "#c0e8fd",
+        "#79acab",
+        "#5fceff"
+      ],
+      "guided": [
+        "#011c31",
+        "#bfe8fe",
+        "#78acae",
+        "#6cccff"
+      ],
+      "words": [
+        {
+          "word": "rain",
+          "color": "#7497b3"
+        },
+        {
+          "word": "whispers",
+          "color": "#9899b6"
+        },
+        {
+          "word": "Take care",
+          "color": "#807384"
+        }
+      ]
+    }
+  }
+}

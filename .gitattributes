@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.pdf binary
+*.wasm binary
+*.zip binary
+*.png binary
+models/** -text
+source/** -text
+licenses/** -text

@@ -1,0 +1,21 @@
+{
+  "name": "folia-models",
+  "private": true,
+  "type": "module",
+  "description": "Local inference, evaluation and release materials for Melanin-Fusion-5 and Malvi-Nano-6",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs && node scripts/walkthrough.mjs",
+    "paper": "python scripts/paper.py",
+    "source": "node scripts/rebuild.mjs && node scripts/malvi.mjs",
+    "build": "npm run source && npm run demo && npm run paper && python scripts/package.py",
+    "test": "node scripts/trace.mjs && node scripts/architecture.mjs && node scripts/test.mjs && node scripts/check-guide.mjs && python scripts/audit.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "js-yaml": "4.1.1",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,26 @@
+---
+title: Folia Color Lab
+emoji: 🎨
+colorFrom: green
+colorTo: orange
+sdk: static
+app_file: index.html
+license: mit
+pinned: false
+short_description: On-device text themes and contextual word colors
+---
+# Folia Color Lab · 字里有色
+
+**Melanin-Fusion-5 / Malvi-Nano-6** · [chthollyphile](https://github.com/chthollyphile)
+
+Choose the first tab to generate a named pair of themes from text and optional cover colors. Choose the second to inspect ranked terms and per-occurrence colors. The page bundles both inference engines. Files and typed content are processed locally. The host still serves the page and may log normal requests. The page itself sends no lyrics or images to an inference server.
+
+第一项生成明暗主题，第二项可自动选词或按行给词表着色。示例为原创。可下载 [源码及许可](source.zip) 与 [实验论文](Folia-Models.pdf)。
+
+The Space license tag describes the [MIT-licensed demo code](licenses/MIT.txt). The model weights, including inline copies, use [CC BY-NC-ND 4.0](licenses/CC-BY-NC-ND-4.0.txt). See the [license map](LICENSE.md) and [official grant](OFFICIAL-GRANT.md). Forks do not inherit commercial model permissions.
+
+演示代码 MIT，模型 CC BY-NC-ND 4.0。仅 [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) 官方发行另有特许，其他 fork 如需商用、商业分发或公开分享模型改编材料，请先联系 [chthollyphile](https://github.com/chthollyphile)。
+
+感谢 [furry-maimai-fork](https://github.com/furry-maimai-fork) 提供 Folia 主题缓存数据集，感谢所有为数据集贡献数据的 Folia Cloud Cache 用户。Thanks to furry-maimai-fork for the Folia theme cache dataset and to all contributing Folia Cloud Cache users.
+
+The public model license allows noncommercial sharing of the original materials with attribution. It does not authorize sharing adapted model materials. The original paper and documentation remain under [CC BY-NC-SA 4.0](licenses/CC-BY-NC-SA-4.0.txt).

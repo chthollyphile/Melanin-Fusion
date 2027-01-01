@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this technical report when using the models or results."
+title: "Key Phrases Color the Whole Song"
+type: software
+authors:
+  - name: "chthollyphile"
+    website: "https://github.com/chthollyphile"
+keywords:
+  - Melanin-Fusion-5
+  - Malvi-Nano-6
+  - on-device inference
+  - keyword extraction
+  - theme generation
+license:
+  - MIT
+  - AGPL-3.0-only
+  - CC-BY-NC-ND-4.0
+  - CC-BY-NC-SA-4.0
+

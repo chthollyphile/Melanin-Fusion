@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Folia · 字里有色 | Melanin-Fusion-5 × Malvi-Nano-6</title>
+<style>/*CSS*/</style></head>
+<body><main>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#164840" d="M2 2h32C33 17 13 20 2 2M2 7v27C22 32 18 18 2 7"/><circle cx="25" cy="25" r="8" fill="#df643f"/></svg>Folia <span>MODEL LAB</span></div>
+<div class="right"><small class="local" data-t="local"></small><button id="lang">EN</button></div></header>
+<div class="intro"><div><h1 data-t="head"></h1><p id="hint"></p></div><button id="save" class="solid" data-t="export"></button></div>
+<nav><button id="fusion">Melanin-Fusion-5</button><button id="nano">Malvi-Nano-6</button><span id="runtime"></span></nav>
+<div class="layout"><aside>
+<div class="section"><div class="line"><label for="text" class="title" data-t="input"></label><button class="link" id="sample" data-t="sample"></button></div>
+<textarea id="text" spellcheck="false" maxlength="16000"></textarea>
+<div class="line meta"><span id="count"></span><label class="link" for="import" data-t="txt"></label><input type="file" id="import" accept=".txt,.lrc,text/plain"></div></div>
+<div class="section" id="cover">
+<div class="line"><span class="title" data-t="cover"></span><button class="link" id="clear" data-t="off"></button></div>
+<div class="art"><canvas width="600" height="600" id="painting" aria-label="Cover"></canvas><div><label class="file" data-t="upload" for="image"></label><input type="file" accept="image/png,image/jpeg,image/avif,image/webp" id="image"><div id="swatches"></div><button id="auto" class="link"></button></div></div>
+<div class="line meta"><label data-t="power" for="power"></label><output id="value" for="power"></output></div><input type="range" min="0" max="100" value="75" id="power">
+</div>
+<div class="section" id="opts" hidden>
+<label><input type="checkbox" id="manual"><span data-t="manual"></span></label>
+<div id="selection"><label><input type="checkbox" id="phrases" checked><span data-t="phrases"></span></label><div class="line"><label for="cut" data-t="cut"></label><output id="cutnum"></output></div><input id="cut" type="range" min="0" max="100" value="15"></div>
+<label><input type="checkbox" id="context"><span data-t="context"></span></label>
+<label><input type="checkbox" id="separate"><span data-t="separate"></span></label>
+<p id="note"></p></div>
+<div class="message" id="status" role="status"></div></aside>
+<section class="views"><div id="panels"></div><div class="legend"><div class="line"><span class="title" data-t="rank"></span><span id="total"></span></div><div id="terms"></div></div></section></div>
+<footer>
+<div><a href="https://github.com/chthollyphile" target="_blank" rel="noopener">chthollyphile</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">Model · CC BY-NC-ND 4.0</a> · <a href="./source.zip" data-t="code" download></a><p data-t="grant"></p></div>
+<div><span data-t="thanks"></span> <a href="https://github.com/furry-maimai-fork" target="_blank" rel="noopener">furry-maimai-fork</a> <span data-t="thanks2"></span></div></footer>
+</main><script>/*JS*/</script></body></html>

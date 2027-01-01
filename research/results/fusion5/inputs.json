@@ -1,0 +1,20 @@
+{
+  "audit": {
+    "train": {
+      "n": 9946,
+      "sha": "f6d0ad1e09b99d3fbdf15d3fd34c36c857576c8ccac238f0f3c7ffd553d64610"
+    },
+    "validation": {
+      "n": 500,
+      "sha": "2aafd165ad7b525ccfdd6bcc411edfd344a13ad65f8d806234e77ec8855eed4f"
+    },
+    "test": {
+      "n": 500,
+      "sha": "c7ca72e5f45a5f05a4c759d1458985d7388cbc0f9af05b4b953446ec6e4593a9"
+    }
+  },
+  "snapshot": "snapshot-17328",
+  "nano": "2d3667f608d3d490564124f5a9b5d69dbd39bb9f0a99f654be2ce941cf9117c0",
+  "adapted": "8a106aedda286e9f51bdc9d672c9a7a6ca59e052245663a34a683310be64b9c9",
+  "source": "9d1014fe4ed18990ee8ae0e6c525d38b72c7085e16be0e25bf1f030c7e0d12b8"
+}

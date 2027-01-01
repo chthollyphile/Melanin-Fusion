@@ -1,0 +1,480 @@
+{
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+  "model": "2d3667f608d3d490564124f5a9b5d69dbd39bb9f0a99f654be2ce941cf9117c0",
+  "parts": {
+    "validation": {
+      "node": {
+        "version": "v25.9.0",
+        "v8": "14.1.146.11-node.25",
+        "rounds": 1,
+        "nano5": {
+          "backend": "simd",
+          "cold": 22.1635,
+          "selected": 7919,
+          "ranges": 20196,
+          "fingerprint": "0500f71a7e0aad531404d0e9f7852c7f687e736a67f875360e5ba1333237c39b",
+          "maxScoreDrift": 0,
+          "compared": 72008,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.0284,
+              "p95": 1.9557
+            },
+            "detect": {
+              "n": 500,
+              "p50": 0.832,
+              "p95": 1.6735
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.1248,
+              "p95": 0.1622
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2515,
+              "p95": 0.3299
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.3636,
+              "p95": 0.6738
+            }
+          }
+        },
+        "nano6": {
+          "backend": "simd",
+          "cold": 24.201299999999975,
+          "selected": 7939,
+          "ranges": 20032,
+          "fingerprint": "2e5165e544c1ac665c796cc184b8840b7923aa2644e6d99450d66b16ffb6e7fc",
+          "maxScoreDrift": 0,
+          "compared": 76103,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.3063,
+              "p95": 2.2921
+            },
+            "detect": {
+              "n": 500,
+              "p50": 1.0779,
+              "p95": 2.0363
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.101,
+              "p95": 0.1408
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2576,
+              "p95": 0.3224
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.2206,
+              "p95": 0.5655
+            }
+          }
+        }
+      },
+      "worker": {
+        "version": "153.0.8010.12",
+        "policy": "allow",
+        "network": 0,
+        "diagnostics": [],
+        "rounds": 1,
+        "nano5": {
+          "backend": "simd",
+          "cold": 24.399999976158142,
+          "selected": 7919,
+          "ranges": 20196,
+          "fingerprint": "0500f71a7e0aad531404d0e9f7852c7f687e736a67f875360e5ba1333237c39b",
+          "maxScoreDrift": 3.885780586188048e-16,
+          "compared": 72008,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.2,
+              "p95": 2.4
+            },
+            "detect": {
+              "n": 500,
+              "p50": 1,
+              "p95": 2
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.1,
+              "p95": 0.2
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.4,
+              "p95": 0.7
+            }
+          }
+        },
+        "nano6": {
+          "backend": "simd",
+          "cold": 22.5,
+          "selected": 7939,
+          "ranges": 20032,
+          "fingerprint": "2e5165e544c1ac665c796cc184b8840b7923aa2644e6d99450d66b16ffb6e7fc",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 76103,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.4,
+              "p95": 2.5
+            },
+            "detect": {
+              "n": 500,
+              "p50": 1.2,
+              "p95": 2.1
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.1,
+              "p95": 0.2
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.4
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.7
+            }
+          }
+        }
+      },
+      "deny": {
+        "version": "153.0.8010.12",
+        "policy": "deny",
+        "network": 0,
+        "diagnostics": [],
+        "rounds": 1,
+        "nano5": {
+          "backend": "js",
+          "cold": 22.600000023841858,
+          "selected": 7919,
+          "ranges": 20196,
+          "fingerprint": "0500f71a7e0aad531404d0e9f7852c7f687e736a67f875360e5ba1333237c39b",
+          "maxScoreDrift": 3.885780586188048e-16,
+          "compared": 72008,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.7,
+              "p95": 3.2
+            },
+            "detect": {
+              "n": 500,
+              "p50": 1.4,
+              "p95": 3
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.6,
+              "p95": 0.9
+            }
+          }
+        },
+        "nano6": {
+          "backend": "js",
+          "cold": 26.199999928474426,
+          "selected": 7939,
+          "ranges": 20032,
+          "fingerprint": "2e5165e544c1ac665c796cc184b8840b7923aa2644e6d99450d66b16ffb6e7fc",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 76103,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 3.6,
+              "p95": 6
+            },
+            "detect": {
+              "n": 500,
+              "p50": 3.1,
+              "p95": 5.6
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.3,
+              "p95": 0.4
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.3,
+              "p95": 0.4
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.4,
+              "p95": 1.9
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "node": {
+        "version": "v25.9.0",
+        "v8": "14.1.146.11-node.25",
+        "rounds": 3,
+        "nano5": {
+          "backend": "simd",
+          "cold": 15.862900000000081,
+          "selected": 7945,
+          "ranges": 20806,
+          "fingerprint": "3892654ca75a74fe8d5f9856e52b4e87cc31906580e9f9fdd360d0c78c282425",
+          "maxScoreDrift": 0,
+          "compared": 75667,
+          "latency": {
+            "full": {
+              "n": 1500,
+              "p50": 1.0183,
+              "p95": 2.1231
+            },
+            "detect": {
+              "n": 1500,
+              "p50": 0.8189,
+              "p95": 1.7743
+            },
+            "list": {
+              "n": 1500,
+              "p50": 0.1273,
+              "p95": 0.1654
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2626,
+              "p95": 0.3283
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.3663,
+              "p95": 0.604
+            }
+          }
+        },
+        "nano6": {
+          "backend": "simd",
+          "cold": 23.587500000001455,
+          "selected": 7950,
+          "ranges": 20623,
+          "fingerprint": "285304b0aaeb4a67c3d5a6eef6ede503f3b29ff3b918b3edc68fd5601a0039a2",
+          "maxScoreDrift": 0,
+          "compared": 79838,
+          "latency": {
+            "full": {
+              "n": 1500,
+              "p50": 1.3059,
+              "p95": 2.5427
+            },
+            "detect": {
+              "n": 1500,
+              "p50": 1.0871,
+              "p95": 2.266
+            },
+            "list": {
+              "n": 1500,
+              "p50": 0.1001,
+              "p95": 0.1355
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2594,
+              "p95": 0.3202
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.2081,
+              "p95": 0.5834
+            }
+          }
+        }
+      },
+      "worker": {
+        "version": "153.0.8010.12",
+        "policy": "allow",
+        "network": 0,
+        "diagnostics": [],
+        "rounds": 3,
+        "nano5": {
+          "backend": "simd",
+          "cold": 25.600000023841858,
+          "selected": 7945,
+          "ranges": 20806,
+          "fingerprint": "3892654ca75a74fe8d5f9856e52b4e87cc31906580e9f9fdd360d0c78c282425",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 75667,
+          "latency": {
+            "full": {
+              "n": 1500,
+              "p50": 1.3,
+              "p95": 2.6
+            },
+            "detect": {
+              "n": 1500,
+              "p50": 1.1,
+              "p95": 2.5
+            },
+            "list": {
+              "n": 1500,
+              "p50": 0.1,
+              "p95": 0.2
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.4,
+              "p95": 0.8
+            }
+          }
+        },
+        "nano6": {
+          "backend": "simd",
+          "cold": 22.899999976158142,
+          "selected": 7950,
+          "ranges": 20623,
+          "fingerprint": "285304b0aaeb4a67c3d5a6eef6ede503f3b29ff3b918b3edc68fd5601a0039a2",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 79838,
+          "latency": {
+            "full": {
+              "n": 1500,
+              "p50": 1.4,
+              "p95": 2.6
+            },
+            "detect": {
+              "n": 1500,
+              "p50": 1.2,
+              "p95": 2.3
+            },
+            "list": {
+              "n": 1500,
+              "p50": 0.1,
+              "p95": 0.2
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.4
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.7
+            }
+          }
+        }
+      },
+      "deny": {
+        "version": "153.0.8010.12",
+        "policy": "deny",
+        "network": 0,
+        "diagnostics": [],
+        "rounds": 1,
+        "nano5": {
+          "backend": "js",
+          "cold": 27.200000047683716,
+          "selected": 7945,
+          "ranges": 20806,
+          "fingerprint": "3892654ca75a74fe8d5f9856e52b4e87cc31906580e9f9fdd360d0c78c282425",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 75667,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 1.8,
+              "p95": 3.6
+            },
+            "detect": {
+              "n": 500,
+              "p50": 1.5,
+              "p95": 3
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.6,
+              "p95": 1
+            }
+          }
+        },
+        "nano6": {
+          "backend": "js",
+          "cold": 27.299999952316284,
+          "selected": 7950,
+          "ranges": 20623,
+          "fingerprint": "285304b0aaeb4a67c3d5a6eef6ede503f3b29ff3b918b3edc68fd5601a0039a2",
+          "maxScoreDrift": 3.3306690738754696e-16,
+          "compared": 79838,
+          "latency": {
+            "full": {
+              "n": 500,
+              "p50": 3.6,
+              "p95": 6.3
+            },
+            "detect": {
+              "n": 500,
+              "p50": 3.2,
+              "p95": 5.8
+            },
+            "list": {
+              "n": 500,
+              "p50": 0.3,
+              "p95": 0.4
+            },
+            "rerender": {
+              "n": 500,
+              "p50": 0.2,
+              "p95": 0.3
+            },
+            "contextual": {
+              "n": 500,
+              "p50": 0.4,
+              "p95": 1.9
+            }
+          }
+        }
+      }
+    }
+  }
+}

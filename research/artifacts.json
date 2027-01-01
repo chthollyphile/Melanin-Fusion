@@ -1,0 +1,48 @@
+{
+  "Melanin-Fusion-5": {
+    "archive": "c6a61d10f7b85c45da749c91cca00f285ec9fd1ed1e8340ba8fccd4aeabeafc6",
+    "files": {
+      "cli.mjs": {
+        "bytes": 844,
+        "sha256": "1fb32685eb2dcef1c94c1653ee8923be57c6e0b142ff7a543ac6ca7bd11ee18e"
+      },
+      "foliaTheme.mjs": {
+        "bytes": 322622,
+        "sha256": "005e1cdf7693ec8a0c3f137d04d5605ac32dadde8210fd74ba25d65ad4ff8880"
+      },
+      "foliaTheme.d.mts": {
+        "bytes": 1427,
+        "sha256": "01c4894709959247e5db023fbe56ed7fd562bd413ede705f6cab35f7e9064cdc"
+      },
+      "weights.mjs": {
+        "bytes": 1423,
+        "sha256": "81b9a3fe5d04924d35de7bb0880d4eafae682bfb04723b9a117345a57b0ee9a2"
+      },
+      "weights.bin": {
+        "bytes": 3619499,
+        "sha256": "b0c54b92bb728dee0f77d2951b11e954c4bb4c0b51fcf61dfd9943fd38e5dec6"
+      }
+    }
+  },
+  "Malvi-Nano-6": {
+    "archive": "e15e273b275cabf3e012e2a3aedfad406720fdb868b01f8aaf831b92c17afe25",
+    "files": {
+      "malvi6.mjs": {
+        "bytes": 2494086,
+        "sha256": "2d3667f608d3d490564124f5a9b5d69dbd39bb9f0a99f654be2ce941cf9117c0"
+      },
+      "malvi6.d.mts": {
+        "bytes": 2522,
+        "sha256": "edbeb5191047340bfe5023b7c1699ed66dcc77c7aace94e1f8a95f6c7cd9a146"
+      },
+      "cli.mjs": {
+        "bytes": 1067,
+        "sha256": "16428eda82ecaf989acd9908fbf40ef0a244a423cd93eee3f6dd71f716e7e0b1"
+      },
+      "USAGE.md": {
+        "bytes": 5334,
+        "sha256": "43317c0328b1b2b693e1bb5a237ff8c726d7efa084b4c7673c0de1bcb50b2807"
+      }
+    }
+  }
+}
